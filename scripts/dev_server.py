@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Local preview without Supabase: serves the repo at /portal01/ and fake portal hosts.
 
-/bizhub-host         영업·지원 허브 (browser-only 체험 모드)
+/portal01/           the whole portal (all apps in one site) with login skipped
+/bizhub-host         영업·지원 허브 alone (browser-only 체험 모드)
 /studio-host         Write Studio (browser-only)
 /studio-host?ai=demo Write Studio with a canned "문서에 질문하기" answer service, clearly
                      labelled as a preview example (no real AI call, no key).
@@ -35,6 +36,16 @@ class Handler(SimpleHTTPRequestHandler):
         elif parts.path == '/studio-host':
             demo = parse_qs(parts.query).get('ai') == ['demo']
             body = host('Write Studio', '/portal01/apps/markdown/', DEMO_AI if demo else '')
+        if parts.path in ('/', '/portal01'):
+            self.send_response(302); self.send_header('Location', '/portal01/'); self.end_headers(); return
+        if parts.path == '/portal01/login.js':
+            # Local preview only: skip Supabase login and open the real portal shell with every app.
+            stub = ("window.__portalAuthenticated=true;window.PortalUserId='local-preview';"
+                    "window.PortalStorage={getItem:k=>localStorage.getItem('preview:'+k),setItem:(k,v)=>localStorage.setItem('preview:'+k,v)};"
+                    "document.querySelector('#auth-loading').hidden=true;document.querySelector('#workspace-shell').hidden=false;"
+                    "const n=document.querySelector('#account-name');if(n)n.textContent='로컬 미리보기 (로그인·서버 없음)';import('./app.js');").encode('utf-8')
+            self.send_response(200); self.send_header('Content-Type', 'application/javascript; charset=utf-8')
+            self.send_header('Cache-Control', 'no-store'); self.send_header('Content-Length', str(len(stub))); self.end_headers(); self.wfile.write(stub); return
         if body is not None:
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
@@ -56,5 +67,5 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
-    print(f'http://127.0.0.1:{port}/bizhub-host  http://127.0.0.1:{port}/studio-host?ai=demo', flush=True)
+    print(f'http://127.0.0.1:{port}/portal01/', flush=True)
     ThreadingHTTPServer(('127.0.0.1', port), Handler).serve_forever()
