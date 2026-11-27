@@ -6,6 +6,10 @@ ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'scripts'))
 from regression import SUITES,execute,verify_reports
 from stage_release import stage,verify_site
 SHA='a'*40
+def link_or_skip(test,link,target):
+ # Windows needs admin/Developer Mode to create symlinks; skip instead of failing there.
+ try:link.symlink_to(target,target_is_directory=True)
+ except OSError as error:test.skipTest('symlink not permitted: '+str(error))
 
 def fixtures(directory):
  paths=[]
@@ -61,7 +65,7 @@ class ReleaseGate(unittest.TestCase):
    with self.assertRaises(ValueError):verify_site(root/'work/site',SHA)
  def test_symlink_directory_blocks_restore(self):
   with tempfile.TemporaryDirectory() as tmp:
-   root=Path(tmp);(root/'apps').mkdir();(root/'index.html').write_text('fixture',encoding='utf-8',newline='\n');fixtures(root/'reports');stage(root,root/'work/site',root/'reports',SHA);(root/'outside').mkdir();(root/'work/site/link').symlink_to(root/'outside',target_is_directory=True)
+   root=Path(tmp);(root/'apps').mkdir();(root/'index.html').write_text('fixture',encoding='utf-8',newline='\n');fixtures(root/'reports');stage(root,root/'work/site',root/'reports',SHA);(root/'outside').mkdir();link_or_skip(self,root/'work/site/link',root/'outside')
    with self.assertRaises(ValueError):verify_site(root/'work/site',SHA)
  def test_workflow_requires_business_and_design_success(self):
   quality=yaml.safe_load((ROOT/'.github/workflows/quality-gate.yml').read_text(encoding='utf-8'))['jobs'];reuse=yaml.safe_load((ROOT/'.github/workflows/business-regression.yml').read_text(encoding='utf-8'))['jobs']
