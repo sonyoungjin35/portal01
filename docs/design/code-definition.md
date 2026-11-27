@@ -273,3 +273,7 @@ ensure가 기존 공유본을 반환할 때 workspace를 새 개인본으로 덮
 | DB 속성 type | text, number, date, select, multi, person, checkbox, url, email, phone, page, formula(`field.formula`), created, edited |
 | 브라우저 저장 | IndexedDB `studio-page-tools`(pages-guard 접두사): `trash`{key, deletedAt, doc, folderName}, `versions`{key, docId(index `doc`), at, title, content, reason} |
 | 템플릿 폴더 | 최상위 폴더 이름 `📋 템플릿` |
+
+## 영업·지원 허브 가져오기 코드 (2026-11-27)
+
+`apps/bizhub/import.js`(`BizImport`: TARGETS, autoMap, parseAmount, parseDate, parseMonth, parsePercent, normalizeStage, parseCSV, splitHeader, build, MAX_ROWS=2000). 행 배열의 `rowNumber`는 파일의 실제 행 번호입니다.

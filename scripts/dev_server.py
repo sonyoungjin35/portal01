@@ -45,7 +45,7 @@ class Handler(SimpleHTTPRequestHandler):
                     "document.querySelector('#auth-loading').hidden=true;document.querySelector('#workspace-shell').hidden=false;"
                     "const n=document.querySelector('#account-name');if(n)n.textContent='로컬 미리보기 (로그인·서버 없음)';import('./app.js');").encode('utf-8')
             self.send_response(200); self.send_header('Content-Type', 'application/javascript; charset=utf-8')
-            self.send_header('Cache-Control', 'no-store'); self.send_header('Content-Length', str(len(stub))); self.end_headers(); self.wfile.write(stub); return
+            self.send_header('Content-Length', str(len(stub))); self.end_headers(); self.wfile.write(stub); return
         if body is not None:
             self.send_response(200)
             self.send_header('Content-Type', 'text/html; charset=utf-8')
@@ -60,6 +60,11 @@ class Handler(SimpleHTTPRequestHandler):
         relative = request[len('/portal01/'):] if request.startswith('/portal01/') else '.missing'
         target = (ROOT / relative).resolve()
         return str(target if target.is_relative_to(ROOT) else ROOT / '.missing')
+
+    def end_headers(self):
+        # Preview only: always serve the files on disk so edits show up without a hard refresh.
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
 
     def log_message(self, format, *args):
         pass

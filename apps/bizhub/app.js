@@ -179,13 +179,13 @@ function customersView(){
   {label:'계약',num:true,get:r=>of('contract').filter(c=>c.data.customerId===r.id).length},
   {label:'미처리 지원',num:true,get:r=>of('ticket').filter(t=>t.data.customerId===r.id&&t.data.status!=='완료').length}]);
  const rows=()=>of('customer').filter(r=>matches(r,S.filters.customerQ)&&(!S.filters.industry||r.data.industry===S.filters.industry)).sort((a,b)=>a.data.name.localeCompare(b.data.name,'ko'));
- return listView('고객사','고객사를 누르면 관련 영업기회·계약·지원 이력을 함께 봅니다.','customer',[searchBox('customerQ','고객사·담당자 검색'),selectFilter('industry','업종',INDUSTRY),csvButton('고객사',cols,rows),newButton('customer')],()=>table(cols,rows(),'등록된 고객사가 없습니다. 오른쪽 위 "+ 새 고객사"로 시작하세요.'));
+ return listView('고객사','고객사를 누르면 관련 영업기회·계약·지원 이력을 함께 봅니다.','customer',[searchBox('customerQ','고객사·담당자 검색'),selectFilter('industry','업종',INDUSTRY),importButton('customer'),csvButton('고객사',cols,rows),newButton('customer')],()=>table(cols,rows(),'등록된 고객사가 없습니다. 오른쪽 위 "+ 새 고객사"로 시작하세요.'));
 }
 function opportunitiesView(){
  const cols=withFinance([{label:'건명',get:r=>r.data.title},COL.customer,COL.product,{label:'단계',get:r=>badge(r.data.stage,TONE[r.data.stage]),csv:r=>r.data.stage},COL.money,{label:'확도',num:true,get:r=>(r.data.probability??'')+'%',csv:r=>r.data.probability??''},{label:'예상 수주월',get:r=>r.data.expectedMonth||''},{label:'담당',get:r=>userName(r.data.owner)},{label:'다음 할 일',get:r=>el('span',{},[r.data.nextAction,shortDate(r.data.nextActionDate)].filter(Boolean).join(' · ')+' ',dueBadge(r.data.nextActionDate,!OPEN_STAGES.includes(r.data.stage))),csv:r=>[r.data.nextAction,r.data.nextActionDate].filter(Boolean).join(' ')}]);
  const rows=()=>of('opportunity').filter(r=>matches(r,S.filters.oppQ)&&(!S.filters.stage||r.data.stage===S.filters.stage)&&(!S.mineOnly||isMine(r))).sort((a,b)=>String(a.data.expectedMonth||'9999').localeCompare(String(b.data.expectedMonth||'9999')));
  const modeBtn=el('div',{class:'bh-segment',role:'group','aria-label':'보기 방식'},...[['board','단계별 보드'],['table','표']].map(([m,t])=>el('button',{type:'button','aria-pressed':String(S.oppMode===m),onclick:()=>{S.oppMode=m;render()}},t)));
- return listView('영업기회','단계: 발굴 → 제안 → 입찰 → 수주/실주. 수주하면 설치·계약 등록과 Project Management 등록 내용 복사를 바로 할 수 있습니다.','opportunity',[modeBtn,mineToggle(),searchBox('oppQ','건명·고객사 검색'),S.oppMode==='table'?selectFilter('stage','단계',STAGES):null,csvButton('영업기회',cols,rows),newButton('opportunity')],
+ return listView('영업기회','단계: 발굴 → 제안 → 입찰 → 수주/실주. 수주하면 설치·계약 등록과 Project Management 등록 내용 복사를 바로 할 수 있습니다.','opportunity',[modeBtn,mineToggle(),searchBox('oppQ','건명·고객사 검색'),S.oppMode==='table'?selectFilter('stage','단계',STAGES):null,importButton('opportunity'),csvButton('영업기회',cols,rows),newButton('opportunity')],
   ()=>S.oppMode==='table'?table(cols,rows(),'영업기회가 없습니다.'):board(rows()));
 }
 function board(rows){
@@ -200,7 +200,7 @@ function contractsView(){
  const cols=withFinance([COL.customer,COL.product,{label:'버전',get:r=>r.data.version||''},{label:'라이선스',num:true,get:r=>r.data.licenseQty??''},{label:'유지보수 기간',get:r=>[r.data.maintStart,r.data.maintEnd].filter(Boolean).join(' ~ ')},{label:'만료',get:r=>expiryBadge(r),csv:r=>daysUntil(r.data.maintEnd)??''},COL.money,{label:'엔지니어',get:r=>userName(r.data.engineer)},{label:'영업',get:r=>userName(r.data.owner)}]);
  const rows=()=>of('contract').filter(r=>matches(r,S.filters.conQ)&&(!S.mineOnly||isMine(r))&&(!S.filters.expiry||(daysUntil(r.data.maintEnd)??9999)<=+S.filters.expiry)).sort((a,b)=>String(a.data.maintEnd).localeCompare(String(b.data.maintEnd)));
  const exp=el('select',{class:'bh-input','aria-label':'만료 기간'},...[['','만료 전체'],['30','30일 이내'],['60','60일 이내'],['90','90일 이내']].map(([v,t])=>el('option',{value:v,text:t,selected:(S.filters.expiry||'')===v})));exp.addEventListener('change',()=>{S.filters.expiry=exp.value;renderListBody()});
- return listView('설치·계약','고객사별 설치 제품·버전·라이선스와 유지보수 기간. 만료 90일 전부터 알림·할 일에 표시됩니다.','contract',[mineToggle(),searchBox('conQ','고객사·제품 검색'),exp,csvButton('설치계약',cols,rows),newButton('contract')],()=>table(cols,rows(),'등록된 설치·계약이 없습니다.'));
+ return listView('설치·계약','고객사별 설치 제품·버전·라이선스와 유지보수 기간. 만료 90일 전부터 알림·할 일에 표시됩니다.','contract',[mineToggle(),searchBox('conQ','고객사·제품 검색'),exp,importButton('contract'),csvButton('설치계약',cols,rows),newButton('contract')],()=>table(cols,rows(),'등록된 설치·계약이 없습니다.'));
 }
 function ticketsView(){
  const cols=[{label:'제목',get:r=>r.data.title},COL.customer,COL.product,{label:'우선순위',get:r=>badge(r.data.priority||'보통',TONE[r.data.priority]),csv:r=>r.data.priority},{label:'상태',get:r=>badge(r.data.status,TONE[r.data.status]),csv:r=>r.data.status},{label:'담당',get:r=>userName(r.data.assignee)},{label:'접수일',get:r=>r.data.receivedDate||''},{label:'기한',get:r=>el('span',{},(r.data.dueDate||'')+' ',dueBadge(r.data.dueDate,r.data.status==='완료')),csv:r=>r.data.dueDate||''},{label:'개발 연계',get:r=>{const d=of('devrequest').find(d=>d.data.ticketId===r.id);return d?badge('개발 '+d.data.status,TONE[d.data.status]):''},csv:r=>of('devrequest').find(d=>d.data.ticketId===r.id)?.data.status||''}];
@@ -401,6 +401,84 @@ $('#bh-delete').addEventListener('click',async()=>{
  try{await S.store.remove(rec.id,rec.revision);dialog.close();await load()}catch(x){err.textContent=x.message;err.hidden=false;if(x.conflict)await load()}
 });
 dialog.addEventListener('click',e=>{if(e.target.closest('[data-close]'))dialog.close()});
+
+// ---------- 엑셀 가져오기 ----------
+const EXCELJS_SRC='/portal01/apps/projects/vendor/exceljs.min.js?v=7e49da68588e';
+let excelPromise=null;
+function loadExcel(){if(window.ExcelJS)return Promise.resolve(window.ExcelJS);return excelPromise||(excelPromise=new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=EXCELJS_SRC;s.onload=()=>window.ExcelJS?resolve(window.ExcelJS):reject(Error('엑셀 모듈을 불러오지 못했습니다.'));s.onerror=()=>{excelPromise=null;s.remove();reject(Error('엑셀 모듈을 불러오지 못했습니다. 새로고침 후 다시 시도하세요.'))};document.head.append(s)}))}
+async function readTable(file){
+ if(file.size>10*1024*1024)throw Error('파일은 10MB까지 가져올 수 있습니다.');
+ if(/\.(csv|txt|tsv)$/i.test(file.name))return [{name:file.name,rows:BizImport.parseCSV(await file.text())}];
+ if(!/\.xlsx$/i.test(file.name))throw Error('엑셀(.xlsx) 또는 CSV 파일을 선택하세요. 예전 형식(.xls)은 엑셀에서 .xlsx로 다시 저장해 주세요.');
+ const ExcelJS=await loadExcel(),wb=new ExcelJS.Workbook();
+ try{await wb.xlsx.load(await file.arrayBuffer())}catch{throw Error('엑셀 파일을 읽지 못했습니다. 암호가 걸려 있거나 손상된 파일인지 확인하세요.')}
+ const sheets=[];wb.eachSheet(ws=>{const rows=[];ws.eachRow({includeEmpty:false},row=>{const v=row.values,cells=Array.isArray(v)?v.slice(1):[];cells.rowNumber=row.number;rows.push(cells)});sheets.push({name:ws.name,rows})});
+ if(!sheets.length)throw Error('시트가 없습니다.');return sheets;
+}
+async function downloadTemplate(kind){
+ const targets=BizImport.TARGETS[kind].filter(t=>!t.finance||canFinance()),name={customer:'고객사',opportunity:'영업기회',contract:'설치계약'}[kind];
+ const example={customer:{name:'가나금융',industry:'금융',owner:'홍길동',contactName:'김담당',contactPhone:'02-000-0000',contactEmail:'contact@example.com',memo:''},
+  opportunity:{title:'ITAM 구축',customer:'가나금융',product:'iVu Center for ITAM',stage:'제안',probability:'30%',amount:'1.2억',expectedMonth:'2026-12',owner:'홍길동',nextAction:'제안 발표',nextActionDate:'2026-12-01',memo:''},
+  contract:{customer:'가나금융',product:'BigFix',version:'10.0',licenseQty:3000,maintStart:'2026-01-01',maintEnd:'2026-12-31',amount:'6천만',engineer:'',owner:'',memo:''}}[kind];
+ try{
+  const ExcelJS=await loadExcel(),wb=new ExcelJS.Workbook(),ws=wb.addWorksheet(name);
+  ws.addRow(targets.map(t=>t.label+(t.required?' *':'')));ws.addRow(targets.map(t=>example[t.key]??''));ws.getRow(1).font={bold:true};ws.columns.forEach(c=>c.width=18);
+  const buf=await wb.xlsx.writeBuffer(),a=el('a',{href:URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})),download:name+'_가져오기양식.xlsx'});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+ }catch{downloadCsv(name+'_가져오기양식',targets.map(t=>({label:t.label,get:r=>r[t.key]??''})),[example])}
+}
+const importDialog=el('dialog',{class:'bh-dialog bh-import',id:'bh-import','aria-labelledby':'bh-import-title'});document.body.append(importDialog);
+importDialog.addEventListener('click',e=>{if(e.target.closest('[data-close]'))importDialog.close()});
+function openImport(kind){
+ if(!canWrite())return;
+ const label=KIND_LABEL[kind],state={kind,sheets:[],sheet:0,headers:[],body:[],map:{},createCustomers:true,result:null,busy:false};
+ const title=el('h2',{id:'bh-import-title',text:label+' 엑셀 가져오기'}),body=el('div',{class:'bh-import-body'});
+ importDialog.replaceChildren(el('div',{class:'bh-dialog-head'},title,el('button',{type:'button',class:'bh-icon-button','data-close':'','aria-label':'닫기'},'✕')),body);
+ const pick=()=>{const split=BizImport.splitHeader(state.sheets[state.sheet].rows);state.headers=split.headers;state.body=split.body;state.map=BizImport.autoMap(kind,split.headers)};
+ const compute=()=>{state.result=BizImport.build(kind,state.headers,state.body,state.map,{users:S.ctx.users||[],canFinance:canFinance(),existing:S.records,createCustomers:state.createCustomers,newId:()=>crypto.randomUUID()});return state.result};
+ const step1=()=>{
+  const file=el('input',{type:'file',accept:'.xlsx,.csv,.txt,.tsv',id:'bh-import-file','aria-label':'가져올 파일'});
+  const err=el('p',{class:'bh-form-error',role:'alert',hidden:true});
+  file.addEventListener('change',async()=>{const f=file.files[0];if(!f)return;err.hidden=true;body.classList.add('busy');
+   try{state.sheets=await readTable(f);const withData=state.sheets.findIndex(s=>BizImport.splitHeader(s.rows).body.length),first=withData>=0?withData:state.sheets.findIndex(s=>s.rows.length);state.sheet=first<0?0:first;pick();step2()}catch(e){err.textContent=e.message;err.hidden=false}finally{body.classList.remove('busy')}});
+  body.replaceChildren(el('p',{class:'bh-note',text:'엑셀(.xlsx)이나 CSV 파일의 제목 줄을 보고 열을 자동으로 연결합니다. 열 이름이 달라도 다음 단계에서 직접 고를 수 있습니다. 한 번에 '+BizImport.MAX_ROWS+'행까지 가져옵니다.'}),
+   el('div',{class:'bh-import-row'},file,el('button',{type:'button',class:'bh-button ghost',onclick:()=>downloadTemplate(kind)},'양식 내려받기')),err);
+ };
+ const step2=()=>{
+  const r=compute(),targets=BizImport.TARGETS[kind].filter(t=>!t.finance||canFinance());
+  const sheetSel=state.sheets.length>1?el('label',{class:'bh-import-field'},'시트 ',el('select',{class:'bh-input','aria-label':'시트',onchange:e=>{state.sheet=+e.target.value;pick();step2()}},...state.sheets.map((s,i)=>el('option',{value:i,text:s.name+' ('+s.rows.length+'행)',selected:i===state.sheet})))):null;
+  const mapping=el('div',{class:'bh-import-map'},...targets.map(t=>el('label',{class:'bh-import-field'},el('span',{text:t.label+(t.required?' *':'')}),
+   el('select',{class:'bh-input','aria-label':t.label+' 열',dataset:{target:t.key},onchange:e=>{const v=e.target.value;if(v==='')delete state.map[t.key];else state.map[t.key]=+v;step2()}},
+    el('option',{value:'',text:'(사용 안 함)'}),...state.headers.map((h,i)=>el('option',{value:i,text:h||('열 '+(i+1)),selected:state.map[t.key]===i}))))));
+  const create=kind==='customer'?null:el('label',{class:'bh-check'},el('input',{type:'checkbox',id:'bh-import-create',checked:state.createCustomers,onchange:e=>{state.createCustomers=e.target.checked;step2()}}),'없는 고객사는 새로 등록');
+  const items=r.items.filter(x=>x.kind===kind),rowErrors=r.errors.filter(e=>e.row).length,blocking=r.errors.some(e=>e.row===0);
+  const summary=el('p',{class:'bh-import-summary',role:'status',id:'bh-import-summary'},'등록 ',el('b',{text:items.length+'건'}),r.created?' · 새 고객사 '+r.created+'건':'',r.skipped.length?' · 이미 있어 건너뜀 '+r.skipped.length+'건':'',rowErrors?el('span',{class:'bh-import-bad',text:' · 오류 '+rowErrors+'건(제외)'}):'');
+  const problems=[...r.errors.map(e=>({...e,bad:true})),...r.warnings,...r.skipped.map(s=>({row:s.row,messages:['건너뜀: '+s.reason]}))].sort((a,b)=>a.row-b.row).slice(0,40);
+  const list=problems.length?el('ul',{class:'bh-import-problems',id:'bh-import-problems'},...problems.map(p=>el('li',{class:p.bad?'bad':''},(p.row?p.row+'행: ':'')+p.messages.join(' / ')))):null;
+  const cols=targets.filter(t=>state.map[t.key]!=null);
+  const cellOf=(it,t)=>t.key==='customer'?(r.items.find(c=>c.kind==='customer'&&c.id===it.data.customerId)?.data.name||customerName(it.data.customerId)):t.finance?won(it.finance.amount):['owner','engineer'].includes(t.key)?userName(it.data[t.key]):String(it.data[t.key]??'');
+  const preview=items.length?el('div',{class:'bh-table-wrap'},el('table',{class:'bh-table',id:'bh-import-preview'},el('thead',{},el('tr',{},el('th',{text:'행'}),...cols.map(t=>el('th',{text:t.label})))),
+   el('tbody',{},...items.slice(0,5).map(it=>el('tr',{},el('td',{text:String(it.row)}),...cols.map(t=>el('td',{text:cellOf(it,t)}))))))):null;
+  const total=items.length+(kind==='customer'?0:r.created);
+  const go=el('button',{type:'button',class:'bh-button primary',id:'bh-import-run',disabled:!total||blocking},total+'건 등록');
+  go.addEventListener('click',()=>run(go));
+  body.replaceChildren(el('div',{class:'bh-import-row'},sheetSel,el('span',{class:'bh-note',text:'데이터 '+state.body.length+'행 · 제목 줄: '+(state.headers.filter(Boolean).join(', ').slice(0,120)||'없음')})),
+   el('h3',{class:'bh-h2',text:'열 연결'}),mapping,create,summary,list,preview?el('h3',{class:'bh-h2',text:'미리보기 (앞 5건)'}):null,preview,
+   el('div',{class:'bh-dialog-actions'},el('button',{type:'button',class:'bh-button ghost',onclick:step1},'다른 파일'),go));
+ };
+ const run=async go=>{
+  if(state.busy)return;const r=state.result,todo=[...r.items.filter(x=>x.kind==='customer'),...r.items.filter(x=>x.kind!=='customer')];
+  state.busy=true;go.disabled=true;let done=0,failed=null;
+  for(const it of todo){go.textContent='등록 중… '+done+' / '+todo.length;
+   try{await S.store.save({id:it.id||crypto.randomUUID(),kind:it.kind,data:it.data,finance:it.finance||{},revision:null});done++}
+   catch(e){failed={row:it.row,message:e.message};break}}
+  state.busy=false;await load();
+  body.replaceChildren(el('p',{class:'bh-import-summary',role:'status',id:'bh-import-done'},el('b',{text:done+'건 등록 완료'}),r.skipped.length?' · 건너뜀 '+r.skipped.length+'건':'',r.errors.filter(e=>e.row).length?' · 오류로 제외 '+r.errors.filter(e=>e.row).length+'건':''),
+   failed?el('p',{class:'bh-form-error',role:'alert',text:failed.row+'행 저장 중 멈췄습니다: '+failed.message+' 이미 등록된 '+done+'건은 남아 있으니, 같은 파일을 다시 가져오면 등록된 건은 건너뜁니다.'}):null,
+   el('div',{class:'bh-dialog-actions'},el('button',{type:'button',class:'bh-button primary','data-close':''},'닫기')));
+ };
+ step1();importDialog.showModal();
+}
+const importButton=kind=>canWrite()?el('button',{type:'button',class:'bh-button ghost',onclick:()=>openImport(kind)},'엑셀 가져오기'):null;
 
 // ---------- 화면 전환 ----------
 const VIEWS={home:homeView,customers:customersView,opportunities:opportunitiesView,contracts:contractsView,tickets:ticketsView,devrequests:devView,dashboard:dashboardView,weekly:weeklyView};

@@ -2,6 +2,8 @@
 
 | 일자(KST) | 변경·상태 | 영향 설계서 | 근거/검증 |
 |---|---|---|---|
+| 2026-11-27 | 캐시 키 정합: 이번 변경으로 바뀐 `style.css`·`login.js`·`app.js`·Write Studio 모듈의 `?v=` 값을 파일 SHA-256 앞 12자리로 갱신(갱신하지 않으면 사용자 브라우저가 이전 app.js를 써서 새 앱이 메뉴에 안 보일 수 있음). 로컬 미리보기 서버는 no-store | common,desktop 영향 없음 | 전체 회귀 36개 통과 |
+| 2026-11-27 | 영업·지원 허브 엑셀/CSV 가져오기: 양식 내려받기, 시트·제목 줄 자동 인식, 열 자동 연결, 한국식 금액·날짜·단계 변환, 고객사 자동 생성, 중복 건너뜀, 실제 행 번호 오류 안내, 단계적 저장 | bizhub,code,manual | bizhub_import.cjs·bizhub_import_ui.py 로컬 통과 |
 | 2026-11-27 | Write Studio 노션식 도구: 휴지통(브라우저 30일, 되살리기·영구 삭제), 페이지 버전 기록(브라우저, 문서당 50개, 되돌리기), 템플릿(기본 6종 + 📋 템플릿 폴더), DB 속성 7종 추가(다중 선택·사람·이메일·전화·수식·생성/최종 편집 일시, 계산값 비저장), 수식 허용 함수 외 이름 차단 | write-studio,screen,functional,code,BLOCKS,manual | database_fields.cjs·page_tools_ui.py 로컬 통과. 휴지통·버전의 기기 간 공유는 미지원 |
 | 2026-11-27 | Write Studio 문서에 질문하기(RAG): 작업공간 문서 브라우저 검색(한국어 2글자 색인·BM25·출처 강조·열기), 명시 클릭 시 발췌만 보내는 AI 답변과 [n] 인용, 권한 확인·입력 검증·키 미설정 501·오류 안내 Edge Function `portal-ai-answer`, `PortalAiAPI` 연결, 매뉴얼 1문서. AI 서비스 선택은 미정(Anthropic 연결부만) | write-studio,common,screen,functional,code,manual | doc_search.cjs·ai_answer_handler.mjs·ai_cloud.cjs·doc_qa_ui.py 로컬 통과. 실제 AI 호출·함수 배포 미검증 |
 | 2026-11-27 | 네 번째 앱 영업·지원 허브 추가: 고객사·영업기회(단계 보드/표, 확도·수주 처리)·설치계약(만료 90일 알림)·기술지원(개발 이관)·개발 요청, 알림·할 일, 경영 대시보드(목표·파이프라인·월별), 주간보고 초안, CSV, 모바일 배치. 팀 공유 RPC·금액 권한(서버 보호)·부서별 역할 프리셋 SQL, 포털 메뉴/홈 카드/login.js API 연결, 매뉴얼 4문서 추가. Windows 한글 환경에서 검사 스크립트 UTF-8·경로 표기 수정 | bizhub(신규),common,README,handoff,table-definition,부록,manual | bizhub_sql.mjs·bizhub_cloud.cjs·bizhub_ui.py, manual_wiki.py 로컬 통과(Windows, Chrome). 실제 Supabase 적용·실계정 로그인은 미검증 |
