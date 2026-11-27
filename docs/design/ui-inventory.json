@@ -4479,6 +4479,14 @@
       "dynamicLabels": []
     },
     {
+      "source": "ai-cloud.js",
+      "functions": [
+        "create",
+        "payload"
+      ],
+      "dynamicLabels": []
+    },
+    {
       "source": "app-shell.js",
       "functions": [
         "apply",
@@ -5147,6 +5155,30 @@
         "취소",
         "＋ 보기 추가"
       ]
+    },
+    {
+      "source": "apps/markdown/doc-qa.js",
+      "functions": [
+        "aiApi",
+        "mark",
+        "open",
+        "openSource",
+        "renderAnswer",
+        "renderResults"
+      ],
+      "dynamicLabels": []
+    },
+    {
+      "source": "apps/markdown/doc-search.js",
+      "functions": [
+        "buildIndex",
+        "chunks",
+        "highlights",
+        "plain",
+        "search",
+        "tokens"
+      ],
+      "dynamicLabels": []
     },
     {
       "source": "apps/markdown/document-library.js",

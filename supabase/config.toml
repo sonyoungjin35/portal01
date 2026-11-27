@@ -9,3 +9,7 @@ verify_jwt = false
 [functions.portal-project-assets]
 # Auth getUser and app write permission are checked by the handler.
 verify_jwt = false
+
+[functions.portal-ai-answer]
+# Auth getUser and Write Studio read permission are checked by the handler.
+verify_jwt = false

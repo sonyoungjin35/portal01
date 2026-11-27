@@ -22,6 +22,7 @@ def required_documents(path,before='',after=''):
         if any(x in p.parts for x in ['node_modules','release','staged-web']):return set()
         return {DESIGN+'desktop.md'}
     if path in {'project-cloud.js','cloud-files.js','portal-projects-relational.sql','portal-projects-consistency.sql'}:return {DESIGN+'common.md',DESIGN+'project-management.md'}
+    if path=='ai-cloud.js':return {DESIGN+'common.md',DESIGN+'write-studio.md'}
     if path in {'bizhub-cloud.js','portal-bizhub.sql'}:return {DESIGN+'common.md',DESIGN+'bizhub.md'}
     if path in {'content-cloud.js','portal-content-relational.sql'}:return {DESIGN+'common.md',DESIGN+'write-studio.md',DESIGN+'insight-bi.md'}
     if '/' not in path or path.startswith('supabase/'):return {DESIGN+'common.md'}

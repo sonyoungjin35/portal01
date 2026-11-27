@@ -2,6 +2,7 @@
 
 | 일자(KST) | 변경·상태 | 영향 설계서 | 근거/검증 |
 |---|---|---|---|
+| 2026-11-27 | Write Studio 문서에 질문하기(RAG): 작업공간 문서 브라우저 검색(한국어 2글자 색인·BM25·출처 강조·열기), 명시 클릭 시 발췌만 보내는 AI 답변과 [n] 인용, 권한 확인·입력 검증·키 미설정 501·오류 안내 Edge Function `portal-ai-answer`, `PortalAiAPI` 연결, 매뉴얼 1문서. AI 서비스 선택은 미정(Anthropic 연결부만) | write-studio,common,screen,functional,code,manual | doc_search.cjs·ai_answer_handler.mjs·ai_cloud.cjs·doc_qa_ui.py 로컬 통과. 실제 AI 호출·함수 배포 미검증 |
 | 2026-11-27 | 네 번째 앱 영업·지원 허브 추가: 고객사·영업기회(단계 보드/표, 확도·수주 처리)·설치계약(만료 90일 알림)·기술지원(개발 이관)·개발 요청, 알림·할 일, 경영 대시보드(목표·파이프라인·월별), 주간보고 초안, CSV, 모바일 배치. 팀 공유 RPC·금액 권한(서버 보호)·부서별 역할 프리셋 SQL, 포털 메뉴/홈 카드/login.js API 연결, 매뉴얼 4문서 추가. Windows 한글 환경에서 검사 스크립트 UTF-8·경로 표기 수정 | bizhub(신규),common,README,handoff,table-definition,부록,manual | bizhub_sql.mjs·bizhub_cloud.cjs·bizhub_ui.py, manual_wiki.py 로컬 통과(Windows, Chrome). 실제 Supabase 적용·실계정 로그인은 미검증 |
 | 2026-11-26 | 설치형 smoke에 매뉴얼 자산 protocol 응답과 읽기 전용 본문/검색/메뉴 순서 fixture 추가, Drive 매뉴얼 발행ID 보관 | desktop,manual,실행 이력 | 실제 인증 없이 검증. 최초14fa313의 설계 변경 이력 누락을 이 행으로 보완 |
 | 2026-11-26 | 시스템관리 위 매뉴얼 메뉴 및 읽기 전용 위키,35문서112절,검색/분류/목차/직접링크/재시도·모바일; 회귀25명령 | common,screen,functional,code,앱/desktop,manual | manual_wiki.py 브라우저 흐름, 기존 회귀·배포 근거는 실행 기록에 추가 |

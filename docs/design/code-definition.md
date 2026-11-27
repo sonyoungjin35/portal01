@@ -255,3 +255,12 @@ ensure가 기존 공유본을 반환할 때 workspace를 새 개인본으로 덮
 | 역할 프리셋 | dept_sales, dept_support, dept_dev, dept_exec |
 | 오류 | PT409 충돌, 42501 권한, 23505 중복, 22023/23514 입력·한도, 42883/PGRST202 SQL 미적용 |
 | 로컬 키 | `bizhub-local-v1`(계정 접두사 localStorage, 체험 모드) |
+
+## 문서에 질문하기 코드 (2026-11-27)
+
+| 구분 | 값 |
+|---|---|
+| 모듈 | `apps/markdown/doc-search.js`(`PortalDocSearch`: plain, tokens, chunks, buildIndex, search, highlights), `apps/markdown/doc-qa.js`(`PortalDocQa`), `ai-cloud.js`(`PortalAiCloud` → `PortalAiAPI.answer(question,sources)`), `supabase/functions/portal-ai-answer` |
+| 요청 | `{question, sources:[{title,heading,text}]}` |
+| 응답 | 200 `{answer, model, truncated}` / 400 입력 / 401 로그인 / 403 권한·출처 / 422 `refusal` / 429 제한 / 501 `ai_not_configured` / 502 AI 오류 / 503 설정·연결 / 504 시간 초과 |
+| 서버 환경 변수 | `AI_API_KEY`(필수, secrets), `AI_PROVIDER`(기본 anthropic), `AI_MODEL`(기본 claude-opus-5-5), `AI_EFFORT`(기본 medium), `PORTAL_ORIGIN` |

@@ -58,6 +58,7 @@
 | 모듈 | 선언 함수 |
 |---|---|
 | admin.js | actions, all, button, checkboxList, cleanupLogs, clear, create, deleteLog, dialog, editLogSettings, editRecord, field, load, mutate, removeRecord, row, status, table, toggleUser |
+| ai-cloud.js | create, payload |
 | app-shell.js | apply, current, icon, init, paint, setCollapsed, setupWorkspace |
 | app.js | allowedApp, appFrameSource, appIcon, date, menuLink, node, openSettings, orderedModules, preferenceRecord, render, renderNavigation, route, setSidebarCollapsed, starIcon, syncAccess, toggleFavorite, updateOrderButtons, visibleModules |
 | apps/bizhub/app.js | alerts, badge, bars, board, buildWeekly, cloudApi, collect, contractsView, control, csvButton, customersView, dashboardView, devView, downloadCsv, dueBadge, expiryBadge, extraActions, handoff, homeView, listView, load, makeStore, matches, mineToggle, newButton, openEditor, opportunitiesView, pageHead, paintMode, portalConfigured, publishSummary, related, render, renderListBody, safeLink, searchBox, selectFilter, setRecords, showError, table, ticketsView, weeklyView |
@@ -85,6 +86,8 @@
 | apps/markdown/database-layout.js | clearRecordMark, controls, copyView, editField, icon, inlineCell, modeRecord, openRecord, refresh, render |
 | apps/markdown/database-ui.js | addProperty, anchorFor, apply, button, close, decorateTable, enhance, guard, heading, icon, item, label, newRow, open, patch, position, resizeColumn, show, syncTitle |
 | apps/markdown/database-views.js | applyRoute, configure, fields, filter, layout, normalize, render |
+| apps/markdown/doc-qa.js | aiApi, mark, open, openSource, renderAnswer, renderResults |
+| apps/markdown/doc-search.js | buildIndex, chunks, highlights, plain, search, tokens |
 | apps/markdown/document-library.js | allTags, close, color, date, draw, editTags, editView, fileCount, label, modal, open, rows, sync, tagCell, titleCell |
 | apps/markdown/document-tree.js | bindTreeDrag, bindTreeDrop, branch, folderPath, moveTreeRecord, openTreeItem, parentChoices, persistTreeUI, renderDocumentTree, selectFolder, selectTreeDocument, treeCompare, treeIcon, treeSelection, updateFolderToggle |
 | apps/markdown/edit-history.js | historyBoundary, historyRecord, historySnapshot, recordEditHistory, resetEditHistory, restorePreviewSelection, runEditHistory, syncEditHistory, trimEditHistory |

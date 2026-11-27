@@ -140,3 +140,6 @@ GitHub Pages의 정적 포털이 동일 Origin의 앱 iframe을 열고 인증·�
 
 `system_admin`은 새 권한을 모두 받고, 기존 `member` 역할과 기존 사용자 역할은 바뀌지 않습니다. 로그인 시 `login.js`가 `PortalBizhubAPI`를 만들고 로그아웃 상태에서는 호출하지 않습니다.
 
+## 문서에 질문하기 AI 연결 (2026-11-27)
+
+`ai-cloud.js`의 `PortalAiCloud.create(client,authenticated)`를 로그인 후 `login.js`가 `window.PortalAiAPI`로 만듭니다. Write Studio iframe은 같은 출처·같은 사용자·서버 연결 상태(`PortalAccess.configured`)일 때만 이를 사용합니다. 브라우저는 질문과 상위 6개 발췌(제목·소제목·본문 1200자)만 보내고, 문서 ID나 문서 전체는 보내지 않습니다. Edge Function `portal-ai-answer`(`verify_jwt=false`, 함수 안에서 사용자·권한 확인)는 AI 키를 Supabase secrets에서만 읽습니다. 상세 흐름과 제한은 [Write Studio 설계](write-studio.md#문서에-질문하기-rag-2026-11-27)를 따릅니다.

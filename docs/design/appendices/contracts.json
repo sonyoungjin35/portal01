@@ -1,8 +1,9 @@
 {
   "runtimeSources": {
     "admin.js": "8f4f2f2eb2ee93d241b4b34c977e813765cf193d29f041f073b6f3812031f0c8",
+    "ai-cloud.js": "fa3322b5f31ee584994c8299b279345cf6297931533b28e6cec2013e657c0652",
     "app-shell.js": "4770bc07c1fbf261ae1077fc9221851abb738df8e05891c6ac67971aebc11b64",
-    "app.js": "fbefb00687fd0b1ed01903383e2b43de60449a8293fe26c9316c726b86ae3024",
+    "app.js": "652cff4ee129d6f2260581f6ae0be0cc06beeedd62763f19fd5b4f42c2a24cd8",
     "apps/bizhub/app.js": "0bef349845c147097a5d7887e685d8ad621d8714980ba3f621869323520d18ed",
     "apps/insight/analysis-controls.js": "c3491f7d41b2d571c57a6a99132fd205ca08d402c30c738c24f921544e179749",
     "apps/insight/app.js": "dc1f8c508ab5faada507ed0a29b49211f0a9cf194862122bc5544f917c77b2f6",
@@ -28,6 +29,8 @@
     "apps/markdown/database-layout.js": "c5d885c3ddf9343c9b6777a8e5c145393ad3764293486a49d4912814f3ca54e0",
     "apps/markdown/database-ui.js": "49640f837360befad98fdd00f228ab3f65a6007f7c4d78a838515fe1e2627d19",
     "apps/markdown/database-views.js": "30f06636c3ca5a1c0d8ac904026c1c72d8cdccc6478f27c64de62896869ec4e1",
+    "apps/markdown/doc-qa.js": "37cd5491ab6f8d51661980925458c928b08f218f7cc66cb581c15b74af71da84",
+    "apps/markdown/doc-search.js": "82b7db482c00a019cde5e7fc5547b3678587cb141f053bf82e1825aa3a66ca8a",
     "apps/markdown/document-library.js": "6f1f86c6fabbed3934fed5d2787019f8a7089b26466806771f0dd1d82be9f74b",
     "apps/markdown/document-tree.js": "75854cb06c46fd8f048a2cfd0a6537e2cf714b6556264e8223caa9ffc576869e",
     "apps/markdown/edit-history.js": "ea092d4532cf0c4b246137b3628e76578793e2930133cda9baf30a1b227a30e2",
@@ -58,7 +61,7 @@
     "folder-storage.js": "cf2b0103219b94f7475847d7fd62af984019beb2c6ca42af459fe36d9297b69e",
     "item-sharing-adapters.js": "3174db6bdeb5015c09fadceb6fa7295d436a7cbf8aef9a48b455c2b828c9ae15",
     "item-sharing.js": "f80b98298a4a4f7f3178f9bd3a96557cfd0b8296de566bfd3089ff58004b1f9d",
-    "login.js": "b7fb868818c7237767370e68768f74aada614937f3252b035fbb1d476f2c34f8",
+    "login.js": "4aa05f796ed42b5d6ef8c3201e520506bcd1f24edbe63d5a96c8b89b5605caa7",
     "manual.js": "bb6be147132237521552b96b9d686513b3cfb7d02a9bbb0bd0a81cd588b827e2",
     "pages-guard.js": "08c48ea5080c1aa38b9fc2fbf4093b09bc4d309c4c0a99605e26a45fe10b8f25",
     "pages-runtime.js": "c70267d745463addf5b6e448def8a1d87a3083e582acc1ed9e9d257d905351cf",
