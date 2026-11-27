@@ -8,7 +8,7 @@
 2. [기능설계서](functional-design.md): FN별 업무 규칙·알고리즘·입출력·권한·트랜잭션·실패/복원·검수.
 3. [코드 정의서](code-definition.md): 공통 코드값·식별자·JSON 원형·JS/RPC/HTTP/메시지 계약·오류/한도·실행 계층.
 4. [테이블정의서](table-definition.md): 도메인 관계·관계형 매핑·RLS/GRANT·trigger/CAS·백업·DDL 적용 순서.
-5. 부록: [323개 화면 컨트롤](appendices/screen-controls.md), [76개 UI 모듈·46개 DB 함수·101개 블록 명령](appendices/code-catalog.md), [42개 테이블·240개 컬럼](appendices/table-columns.md), [기계 판독 계약/원문 SHA-256](appendices/contracts.json).
+5. 부록: [323개 화면 컨트롤](appendices/screen-controls.md), [78개 UI 모듈·46개 DB 함수·101개 블록 명령](appendices/code-catalog.md), [42개 테이블·240개 컬럼](appendices/table-columns.md), [기계 판독 계약/원문 SHA-256](appendices/contracts.json).
 6. 앱별 세부 명세: common.md/write-studio.md/project-management.md/insight-bi.md/desktop.md와 ui-inventory를 위 계약의 규범 상세로 사용합니다.
 
 Google Drive 게시본 네 문서에는 관련 규범 부록과 앱별 상세 설계를 함께 포함합니다. 저장소의 상대 링크는 해당 코드 기준의 GitHub 원전을 가리킵니다. Drive에서 공유 권한을 임의로 공개 전환하지 않습니다.

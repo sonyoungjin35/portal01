@@ -1,0 +1,23 @@
+.page-tools{width:min(820px,calc(100vw - 32px))}
+.page-tools-intro{font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0 14px}
+.page-tools-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.page-tools-row{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.page-tools-info{flex:1;display:flex;flex-direction:column;gap:3px;font-size:13px}.page-tools-info span{font-size:12px;color:var(--muted)}
+.page-tools-primary{border:0;border-radius:8px;padding:8px 13px;background:#635bdf;color:#fff;font-weight:600}
+.page-tools-primary:disabled{opacity:.6}
+.page-tools-danger{border:1px solid #f0c6c6;border-radius:8px;padding:8px 12px;background:none;color:#c94f4f}
+.page-tools-empty,.page-tools-error{font-size:13px;color:var(--muted);padding:12px 0}.page-tools-error{color:#b23b3b}
+.page-tools-split{display:grid;grid-template-columns:220px 1fr;gap:10px;margin-bottom:12px}
+.page-tools-version{width:100%;text-align:left;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface);color:var(--text)}
+.page-tools-version[aria-pressed=true]{border-color:#635bdf;background:#eeedfc}
+.page-tools-version span{font-size:11px;color:var(--muted)}
+.page-tools-preview{white-space:pre-wrap;max-height:50dvh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;font-size:13px}
+.page-tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin-bottom:14px}
+.page-tools-card{min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface);color:var(--text)}
+.page-tools-card span{font-size:11px;color:#635bdf}.page-tools-card small{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+@media(max-width:640px){.page-tools-split{grid-template-columns:1fr}}
+.studio-db-chips{display:inline-flex;flex-wrap:wrap;gap:4px}
+.studio-db-chip{background:#eef0f5;color:#4f5770;border-radius:999px;padding:1px 8px;font-size:12px;white-space:nowrap}
+.studio-db-chip.person{background:#e8f0ff;color:#3a64b0}
+.studio-db-chip.person::before{content:'👤 ';font-size:10px}
+.studio-db-formula-error{color:#c94f4f;font-weight:600}

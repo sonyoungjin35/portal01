@@ -83,9 +83,11 @@
 | apps/markdown/block-widgets.js | chooseStudioDocument, chooseStudioSource, databaseFieldInput, editDatabaseRow, insertExtraInline, insertExtraNode, insertStudioExtra, newStudioDatabase, openStudioMediaPicker, renderStudioChart, renderStudioDatabase, renderStudioMath, renderStudioMedia, renderStudioMermaid, renderStudioWidget, safeStudioURL, studioEmbedURL, studioInlineEquationExtension, studioLoadScript, studioSVG, studioSourceOptions, studioWidgetExtensions, studioWidgetNode, updateStudioSource, widgetButton, widgetSummary |
 | apps/markdown/column-resize.js | finish, hide, position |
 | apps/markdown/database-charts.js | aggregate, config, controls, dateKey, download, render |
+| apps/markdown/database-fields.js | cell, computed, decorate, display, evaluate, expr0, input, primary, term |
 | apps/markdown/database-layout.js | clearRecordMark, controls, copyView, editField, icon, inlineCell, modeRecord, openRecord, refresh, render |
 | apps/markdown/database-ui.js | addProperty, anchorFor, apply, button, close, decorateTable, enhance, guard, heading, icon, item, label, newRow, open, patch, position, resizeColumn, show, syncTitle |
 | apps/markdown/database-views.js | applyRoute, configure, fields, filter, layout, normalize, render |
+| apps/markdown/doc-extras.js | createFrom, db, dialog, openTemplates, openTrash, openVersions, pass, removeDocument, restoreFromTrash, saveAsTemplate, snapshotNow, store, toTrash, trashList |
 | apps/markdown/doc-qa.js | aiApi, mark, open, openSource, renderAnswer, renderResults |
 | apps/markdown/doc-search.js | buildIndex, chunks, highlights, plain, search, tokens |
 | apps/markdown/document-library.js | allTags, close, color, date, draw, editTags, editView, fileCount, label, modal, open, rows, sync, tagCell, titleCell |

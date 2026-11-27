@@ -5037,6 +5037,21 @@
       ]
     },
     {
+      "source": "apps/markdown/database-fields.js",
+      "functions": [
+        "cell",
+        "computed",
+        "decorate",
+        "display",
+        "evaluate",
+        "expr0",
+        "input",
+        "primary",
+        "term"
+      ],
+      "dynamicLabels": []
+    },
+    {
       "source": "apps/markdown/database-layout.js",
       "functions": [
         "clearRecordMark",
@@ -5155,6 +5170,26 @@
         "취소",
         "＋ 보기 추가"
       ]
+    },
+    {
+      "source": "apps/markdown/doc-extras.js",
+      "functions": [
+        "createFrom",
+        "db",
+        "dialog",
+        "openTemplates",
+        "openTrash",
+        "openVersions",
+        "pass",
+        "removeDocument",
+        "restoreFromTrash",
+        "saveAsTemplate",
+        "snapshotNow",
+        "store",
+        "toTrash",
+        "trashList"
+      ],
+      "dynamicLabels": []
     },
     {
       "source": "apps/markdown/doc-qa.js",

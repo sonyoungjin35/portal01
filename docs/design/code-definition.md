@@ -264,3 +264,12 @@ ensure가 기존 공유본을 반환할 때 workspace를 새 개인본으로 덮
 | 요청 | `{question, sources:[{title,heading,text}]}` |
 | 응답 | 200 `{answer, model, truncated}` / 400 입력 / 401 로그인 / 403 권한·출처 / 422 `refusal` / 429 제한 / 501 `ai_not_configured` / 502 AI 오류 / 503 설정·연결 / 504 시간 초과 |
 | 서버 환경 변수 | `AI_API_KEY`(필수, secrets), `AI_PROVIDER`(기본 anthropic), `AI_MODEL`(기본 claude-opus-5-5), `AI_EFFORT`(기본 medium), `PORTAL_ORIGIN` |
+
+## 노션식 페이지 도구 코드 (2026-11-27)
+
+| 구분 | 값 |
+|---|---|
+| 모듈 | `apps/markdown/doc-extras.js`(`PortalPageTools`), `apps/markdown/database-fields.js`(`STUDIO_FIELDS`: TYPES, evaluate, decorate, display, cell, input, normalizeValue) |
+| DB 속성 type | text, number, date, select, multi, person, checkbox, url, email, phone, page, formula(`field.formula`), created, edited |
+| 브라우저 저장 | IndexedDB `studio-page-tools`(pages-guard 접두사): `trash`{key, deletedAt, doc, folderName}, `versions`{key, docId(index `doc`), at, title, content, reason} |
+| 템플릿 폴더 | 최상위 폴더 이름 `📋 템플릿` |

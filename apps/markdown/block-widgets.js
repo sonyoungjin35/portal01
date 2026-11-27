@@ -1136,6 +1136,8 @@ function updateStudioSource(source, data) {
   document.dispatchEvent(new Event("studio:document-changed"));
 }
 function databaseFieldInput(field, value) {
+  const special = typeof STUDIO_FIELDS !== "undefined" && STUDIO_FIELDS.input(field, value);
+  if (special) { special.setAttribute("aria-label", field.name); return special; }
   const input = el(["select","page"].includes(field.type) ? "select" : "input");
   if (field.type === "page") {
     input.append(new Option('연결 없음',''));for(const doc of APP.documents)input.append(new Option(doc.title,doc.id));
@@ -1163,7 +1165,7 @@ function editDatabaseRow(data, row, update, editable = true, getCurrent = () => 
       const label = el("label", "", field.name),
         input = databaseFieldInput(field, row?.[field.id]);
       if (field.type === "number") input.step = "any";
-      input.disabled = !editable;
+      input.disabled = !editable || input.dataset.computed === "true";
       label.append(input);
       dialog.append(label);
       fields.push([field, input]);
@@ -1182,6 +1184,7 @@ function editDatabaseRow(data, row, update, editable = true, getCurrent = () => 
         const now = new Date().toISOString();
         const item = { ...currentRow, id: row?.id || crypto.randomUUID(), createdAt:row?.createdAt||now, updatedAt:now };
         for (const [field, input] of fields) {
+          if (typeof STUDIO_FIELDS !== "undefined" && STUDIO_FIELDS.isComputed(field)) continue;
           const nextValue =
             field.type === "checkbox"
               ? input.checked
@@ -1189,7 +1192,7 @@ function editDatabaseRow(data, row, update, editable = true, getCurrent = () => 
                 ? input.value === ""
                   ? ""
                   : Number(input.value)
-                : input.value;
+                : (typeof STUDIO_FIELDS !== "undefined" ? STUDIO_FIELDS.normalizeValue(field, input.value) : input.value);
           if(!row||nextValue!==(row[field.id]??(field.type==='checkbox'?false:'')))item[field.id]=nextValue;
         }
         if(!row||content.value!==(row.pageBody||''))item.pageBody=content.value;
@@ -1263,24 +1266,25 @@ function renderStudioDatabase(dom, data, update, editable) {
       widgetButton("+ 속성", () =>
         openStudioDialog("속성 추가", (dialog) => {
           const input = el("input"),
-            type = el("select");
+            type = el("select"),
+            formula = el("input");
           input.placeholder = "속성 이름";
-          for (const [id, name] of [
-            ["text", "텍스트"],
-            ["number", "숫자"],
-            ["date", "날짜"],
-            ["select", "상태"],
-            ["checkbox", "체크박스"],
-            ["url", "URL"],
-            ["page", "페이지 연결"],
-          ])
+          input.setAttribute("aria-label", "속성 이름");
+          type.setAttribute("aria-label", "데이터 유형");
+          formula.placeholder = "수식 예: {수량} * {단가}, days({마감일})";
+          formula.setAttribute("aria-label", "수식");
+          for (const [id, name] of STUDIO_FIELDS.TYPES)
             type.append(new Option(name, id));
+          formula.hidden = true;
+          type.onchange = () => { formula.hidden = type.value !== "formula"; };
           dialog.append(
             input,
             type,
+            formula,
             widgetButton("추가", () => {
               if (!input.value.trim()) return input.focus();
-              const field={id:'field-'+crypto.randomUUID(),name:input.value.trim(),type:type.value};
+              if (type.value === "formula" && !formula.value.trim()) return formula.focus();
+              const field={id:'field-'+crypto.randomUUID(),name:input.value.trim(),type:type.value,...(type.value==='formula'?{formula:formula.value.trim().slice(0,500)}:{})};
               update({...data,fields:[...data.fields,field],savedViews:data.savedViews.map(v=>v.id===data.activeView?{...v,visibleFields:[...(v.visibleFields||data.fields.map(f=>f.id)),field.id]}:v)});
               studioDialog.close();
             }),
@@ -1295,7 +1299,7 @@ function renderStudioDatabase(dom, data, update, editable) {
   let calendarMonth = new Date().toISOString().slice(0, 7);
   const draw = () => {
     body.replaceChildren();
-    let rows = data.rows.filter((r) => STUDIO_DB_VIEWS.filter(data, r) &&
+    let rows = data.rows.map((r) => (typeof STUDIO_FIELDS !== "undefined" ? STUDIO_FIELDS.decorate(data, r) : r)).filter((r) => STUDIO_DB_VIEWS.filter(data, r) &&
       data.fields.some((f) =>
         String(r[f.id] ?? "")
           .toLowerCase()
@@ -1308,7 +1312,7 @@ function renderStudioDatabase(dom, data, update, editable) {
         field = data.fields.find((f) => f.id === key);
       rows = [...rows].sort(
         (a, b) =>
-          (field?.type === "number"
+          (field?.type === "number" || field?.type === "formula"
             ? Number(a[key] || 0) - Number(b[key] || 0)
             : String(a[key] || "").localeCompare(String(b[key] || ""), "ko")) *
           (desc ? -1 : 1),
@@ -1324,7 +1328,7 @@ function renderStudioDatabase(dom, data, update, editable) {
       for (const field of data.fields) {
         const label = el("label", "", field.name),
           input = databaseFieldInput(field, "");
-        input.disabled = !editable;
+        input.disabled = !editable || input.dataset.computed === "true";
         label.append(input);
         form.append(label);
         inputs.push([field, input]);
@@ -1335,9 +1339,9 @@ function renderStudioDatabase(dom, data, update, editable) {
       form.append(submit);
       form.onsubmit = (e) => {
         e.preventDefault();
-        const row = { id: crypto.randomUUID() };
+        const now = new Date().toISOString(), row = { id: crypto.randomUUID(), createdAt: now, updatedAt: now };
         for (const [f, i] of inputs)
-          row[f.id] =
+          if (typeof STUDIO_FIELDS === "undefined" || !STUDIO_FIELDS.isComputed(f)) row[f.id] =
             f.type === "checkbox"
               ? i.checked
               : f.type === "number"
