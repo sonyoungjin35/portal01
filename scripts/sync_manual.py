@@ -4,7 +4,7 @@ import argparse,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def render():
- data=json.loads((ROOT/'manual-content.json').read_text());articles=data['articles'];ids={a['id'] for a in articles}
+ data=json.loads((ROOT/'manual-content.json').read_text(encoding='utf-8'));articles=data['articles'];ids={a['id'] for a in articles}
  if data['version']!=1 or len(ids)!=len(articles):raise ValueError('Invalid manual IDs/version')
  if any(r not in ids for a in articles for r in a['related']):raise ValueError('Broken related-article link')
  md='# Portal 사용자 매뉴얼\n\n기준일: '+data['updated']+'(KST). 앱 내 매뉴얼 메뉴의 원문 사본입니다.\n\n'
@@ -18,6 +18,6 @@ def render():
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');a=p.parse_args();path=ROOT/'docs/manual/README.md';text=render()
  if a.check:
-  if not path.exists() or path.read_text()!=text:raise SystemExit('Run python scripts/sync_manual.py')
+  if not path.exists() or path.read_text(encoding='utf-8')!=text:raise SystemExit('Run python scripts/sync_manual.py')
   print('Manual source, related links and documentation copy verified')
- else:path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text);print('Manual documentation copy updated')
+ else:path.parent.mkdir(parents=True,exist_ok=True);path.write_text(text,encoding='utf-8',newline='\n');print('Manual documentation copy updated')

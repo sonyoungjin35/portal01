@@ -40,7 +40,7 @@ def run(base):
   print('PASS independent text/background colors, defaults, header colors and persistence after reload',flush=True)
   f.locator('#openExport').click()
   with page.expect_download() as exported:f.locator('#exportHtml').click()
-  html=Path(exported.value.path()).read_text();assert 'data-studio-color="red"' in html;assert '[data-studio-color="red"]{color:#c4554d}' in html;f.locator('#exportDialog [data-close]').click()
+  html=Path(exported.value.path()).read_text(encoding='utf-8');assert 'data-studio-color="red"' in html;assert '[data-studio-color="red"]{color:#c4554d}' in html;f.locator('#exportDialog [data-close]').click()
 
   reset();table.locator('td').first.hover()
   geometry="""()=>{const table=document.querySelector('.block-editor-content table'),first=table.rows[0].getBoundingClientRect(),last=table.rows[table.rows.length-1].getBoundingClientRect(),row=document.querySelector('#studioTableAddRow'),column=document.querySelector('#studioTableAddColumn');return Math.abs(parseFloat(row.style.width)-(first.right-first.left))<1&&Math.abs(parseFloat(column.style.height)-(last.bottom-first.top))<1&&Math.abs(parseFloat(row.style.left)-first.left)<1&&Math.abs(parseFloat(column.style.left)-first.right-3)<1}"""

@@ -10,7 +10,7 @@ from write_studio_blocks import StudioHandler
 
 def run(base):
  root=Path(__file__).resolve().parents[1]
- assert json.dumps('<style data-portal-workspace>'+(root/'workspace-ui.css').read_text()+'</style></head>',ensure_ascii=False) in (root/'apps/projects/index.html').read_text(),'Embedded popup style must match the shared stylesheet'
+ assert json.dumps('<style data-portal-workspace>'+(root/'workspace-ui.css').read_text(encoding='utf-8')+'</style></head>',ensure_ascii=False) in (root/'apps/projects/index.html').read_text(encoding='utf-8'),'Embedded popup style must match the shared stylesheet'
 
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN','/usr/bin/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])

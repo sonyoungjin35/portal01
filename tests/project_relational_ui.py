@@ -24,7 +24,7 @@ const api=PortalProjectCloud.create(client,()=>__portalAuthenticated);window.Por
   assert next(x['data'] for x in restored['files'] if x['path']=='original.xlsx')=='UEsDBAD/'
   d.get_by_role('button',name='백업·복구 목록',exact=True).click()
   with page.expect_download() as e:d.get_by_role('button',name='현재 작업 JSON 내려받기',exact=True).click()
-  downloaded=json.loads(Path(e.value.path()).read_text());assert downloaded['format']=='wbs-pm-cloud';assert any(x['data']=='UEsDBAD/' for x in downloaded['files'])
+  downloaded=json.loads(Path(e.value.path()).read_text(encoding='utf-8'));assert downloaded['format']=='wbs-pm-cloud';assert any(x['data']=='UEsDBAD/' for x in downloaded['files'])
   d.get_by_role('button',name='저장소 닫기').click();assert not errors,errors;print('PASS native registration → relational cloud pack/private assets → repeat save → native restore/JSON backup, without false serialization conflicts',flush=True);b.close()
 if __name__=='__main__':
  s=ThreadingHTTPServer(('127.0.0.1',0),StudioHandler);Thread(target=s.serve_forever,daemon=True).start()

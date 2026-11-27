@@ -25,14 +25,14 @@ def execute(suite,cases,destination,timeout=300,env=None,sha=None):
   except OSError as error:log.write_text(str(error),encoding='utf-8');code=127;status='failed'
   results.append({'id':name,'status':status,'exit_code':code,'seconds':round(time.monotonic()-stamp,3),'log':log.name,'log_sha256':hashlib.sha256(log.read_bytes()).hexdigest()});failed=code!=0
   print(status.upper()+' '+name,flush=True)
-  if failed:print(log.read_text(errors='replace')[-10000:],flush=True)
+  if failed:print(log.read_text(encoding='utf-8',errors='replace')[-10000:],flush=True)
  report={'schema':1,'source_sha':sha or source_sha(),'suite':suite,'started_at':started,'finished_at':now(),'platform':platform.platform(),'python':platform.python_version(),'status':'failed' if failed else 'passed','cases':results}
- (destination/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n');return report
+ (destination/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n');return report
 
 def verify_reports(paths,expected_sha):
  reports={}
  for path in paths:
-  r=json.loads(Path(path).read_text());suite=r.get('suite')
+  r=json.loads(Path(path).read_text(encoding='utf-8'));suite=r.get('suite')
   if suite not in SUITES or suite in reports:raise ValueError('Unknown/duplicate suite: '+str(suite))
   if r.get('schema')!=1 or r.get('source_sha')!=expected_sha or r.get('status')!='passed':raise ValueError('Failed/stale report: '+str(path))
   if [x.get('id') for x in r.get('cases',[])]!=[n for n,_ in SUITES[suite]]:raise ValueError('Missing/reordered cases: '+suite)

@@ -8,7 +8,7 @@ from pathlib import Path
 
 
 def run(base):
- portal=(Path(__file__).resolve().parents[1]/'index.html').read_text()
+ portal=(Path(__file__).resolve().parents[1]/'index.html').read_text(encoding='utf-8')
  portal_svg=re.search(r'<button id="sidebar-toggle".*?(<svg.*?</svg>)',portal).group(1)
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path=chromium_executable(),headless=True,args=['--no-sandbox','--disable-dev-shm-usage'])

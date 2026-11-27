@@ -14,7 +14,7 @@ def run(base):
   def state(popup):
    popup.locator('[data-view=versions]').click()
    with popup.expect_download() as d:popup.locator('#btn-json').click()
-   return json.loads(Path(d.value.path()).read_text())['state']
+   return json.loads(Path(d.value.path()).read_text(encoding='utf-8'))['state']
   for mode in ['keep','clear']:
    name='Sample choice '+mode;f.locator('#btn-new').click();f.locator('#p-name').fill(name);f.locator('#p-client').fill('Fixture client');f.locator('#p-start').fill('2026-11-01');f.locator('#p-end').fill('2026-12-31')
    with c.expect_page() as event:f.locator('#pm-ok').click()

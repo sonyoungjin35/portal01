@@ -10,7 +10,7 @@ SHA='a'*40
 def fixtures(directory):
  paths=[]
  for suite,cases in SUITES.items():
-  p=Path(directory)/suite/'report.json';p.parent.mkdir(parents=True);p.write_text(json.dumps({'schema':1,'source_sha':SHA,'suite':suite,'status':'passed','cases':[{'id':n,'status':'passed','exit_code':0} for n,_ in cases]}));paths.append(p)
+  p=Path(directory)/suite/'report.json';p.parent.mkdir(parents=True);p.write_text(json.dumps({'schema':1,'source_sha':SHA,'suite':suite,'status':'passed','cases':[{'id':n,'status':'passed','exit_code':0} for n,_ in cases]}),encoding='utf-8',newline='\n');paths.append(p)
  return paths
 
 class ReleaseGate(unittest.TestCase):
@@ -34,11 +34,11 @@ class ReleaseGate(unittest.TestCase):
    with self.assertRaises(ValueError):verify_reports(paths,'b'*40)
  def test_failed_case_cannot_hide_behind_passed_suite(self):
   with tempfile.TemporaryDirectory() as tmp:
-   paths=fixtures(tmp);r=json.loads(paths[0].read_text());r['cases'][0]['exit_code']=1;paths[0].write_text(json.dumps(r))
+   paths=fixtures(tmp);r=json.loads(paths[0].read_text(encoding='utf-8'));r['cases'][0]['exit_code']=1;paths[0].write_text(json.dumps(r),encoding='utf-8',newline='\n')
    with self.assertRaises(ValueError):verify_reports(paths,SHA)
  def test_omitted_case_blocks(self):
   with tempfile.TemporaryDirectory() as tmp:
-   paths=fixtures(tmp);r=json.loads(paths[0].read_text());r['cases'].pop();paths[0].write_text(json.dumps(r))
+   paths=fixtures(tmp);r=json.loads(paths[0].read_text(encoding='utf-8'));r['cases'].pop();paths[0].write_text(json.dumps(r),encoding='utf-8',newline='\n')
    with self.assertRaises(ValueError):verify_reports(paths,SHA)
  def test_duplicate_suite_blocks(self):
   with tempfile.TemporaryDirectory() as tmp:
@@ -46,28 +46,28 @@ class ReleaseGate(unittest.TestCase):
    with self.assertRaises(ValueError):verify_reports(paths+[paths[0]],SHA)
  def test_staging_requires_passed_reports(self):
   with tempfile.TemporaryDirectory() as tmp:
-   root=Path(tmp);(root/'apps').mkdir();(root/'index.html').write_text('fixture')
+   root=Path(tmp);(root/'apps').mkdir();(root/'index.html').write_text('fixture',encoding='utf-8',newline='\n')
    with self.assertRaises(ValueError):stage(root,root/'work/site',root/'reports',SHA)
    self.assertFalse((root/'work/site').exists())
  def test_staging_excludes_private_and_work_files_and_detects_tamper(self):
   with tempfile.TemporaryDirectory() as tmp:
-   root=Path(tmp);(root/'apps/example').mkdir(parents=True);(root/'work').mkdir();(root/'index.html').write_text('fixture');(root/'app.js').write_text('safe');(root/'secret.sql').write_text('not public');(root/'portal-workspaces.sql').write_text('public setup download');(root/'work/private.json').write_text('not public');(root/'apps/example/index.html').write_text('app')
+   root=Path(tmp);(root/'apps/example').mkdir(parents=True);(root/'work').mkdir();(root/'index.html').write_text('fixture',encoding='utf-8',newline='\n');(root/'app.js').write_text('safe',encoding='utf-8',newline='\n');(root/'secret.sql').write_text('not public',encoding='utf-8',newline='\n');(root/'portal-workspaces.sql').write_text('public setup download',encoding='utf-8',newline='\n');(root/'work/private.json').write_text('not public',encoding='utf-8',newline='\n');(root/'apps/example/index.html').write_text('app',encoding='utf-8',newline='\n')
    fixtures(root/'reports');m=stage(root,root/'work/site',root/'reports',SHA);self.assertEqual(m['source_sha'],SHA);self.assertTrue((root/'work/site/portal-workspaces.sql').exists());self.assertFalse((root/'work/site/secret.sql').exists());self.assertFalse((root/'work/site/work/private.json').exists());verify_site(root/'work/site',SHA)
-   (root/'work/site/app.js').write_text('changed')
+   (root/'work/site/app.js').write_text('changed',encoding='utf-8',newline='\n')
    with self.assertRaises(ValueError):verify_site(root/'work/site',SHA)
  def test_unlisted_file_blocks_restore(self):
   with tempfile.TemporaryDirectory() as tmp:
-   root=Path(tmp);(root/'apps').mkdir();(root/'index.html').write_text('fixture');fixtures(root/'reports');stage(root,root/'work/site',root/'reports',SHA);(root/'work/site/extra.js').write_text('injected')
+   root=Path(tmp);(root/'apps').mkdir();(root/'index.html').write_text('fixture',encoding='utf-8',newline='\n');fixtures(root/'reports');stage(root,root/'work/site',root/'reports',SHA);(root/'work/site/extra.js').write_text('injected',encoding='utf-8',newline='\n')
    with self.assertRaises(ValueError):verify_site(root/'work/site',SHA)
  def test_symlink_directory_blocks_restore(self):
   with tempfile.TemporaryDirectory() as tmp:
-   root=Path(tmp);(root/'apps').mkdir();(root/'index.html').write_text('fixture');fixtures(root/'reports');stage(root,root/'work/site',root/'reports',SHA);(root/'outside').mkdir();(root/'work/site/link').symlink_to(root/'outside',target_is_directory=True)
+   root=Path(tmp);(root/'apps').mkdir();(root/'index.html').write_text('fixture',encoding='utf-8',newline='\n');fixtures(root/'reports');stage(root,root/'work/site',root/'reports',SHA);(root/'outside').mkdir();(root/'work/site/link').symlink_to(root/'outside',target_is_directory=True)
    with self.assertRaises(ValueError):verify_site(root/'work/site',SHA)
  def test_workflow_requires_business_and_design_success(self):
-  quality=yaml.safe_load((ROOT/'.github/workflows/quality-gate.yml').read_text())['jobs'];reuse=yaml.safe_load((ROOT/'.github/workflows/business-regression.yml').read_text())['jobs']
+  quality=yaml.safe_load((ROOT/'.github/workflows/quality-gate.yml').read_text(encoding='utf-8'))['jobs'];reuse=yaml.safe_load((ROOT/'.github/workflows/business-regression.yml').read_text(encoding='utf-8'))['jobs']
   self.assertEqual(quality['release-ready']['needs'],['regression','design']);self.assertEqual(quality['deploy']['needs'],'release-ready');self.assertNotIn('always()',quality['deploy'].get('if',''));self.assertIn("refs/heads/gh-pages",quality['deploy']['if']);self.assertIn("pull_request",quality['deploy']['if']);self.assertEqual(set(reuse['suite']['strategy']['matrix']['suite']),set(SUITES))
  def test_restore_requires_trusted_provenance_and_validation(self):
-  raw=(ROOT/'.github/workflows/restore-web-release.yml').read_text();jobs=yaml.safe_load(raw)['jobs'];self.assertEqual(jobs['deploy']['needs'],'validate');self.assertIn("workflow_dispatch",jobs['deploy']['if']);self.assertIn('acknowledge_static_only',jobs['validate']['if']);self.assertIn("r.conclusion !== 'success'",raw);self.assertIn("r.head_branch !== 'gh-pages'",raw);self.assertIn('stage_release.py --verify',raw)
+  raw=(ROOT/'.github/workflows/restore-web-release.yml').read_text(encoding='utf-8');jobs=yaml.safe_load(raw)['jobs'];self.assertEqual(jobs['deploy']['needs'],'validate');self.assertIn("workflow_dispatch",jobs['deploy']['if']);self.assertIn('acknowledge_static_only',jobs['validate']['if']);self.assertIn("r.conclusion !== 'success'",raw);self.assertIn("r.head_branch !== 'gh-pages'",raw);self.assertIn('stage_release.py --verify',raw)
  def test_browser_override_is_required_to_exist(self):
   import os
   from unittest.mock import patch

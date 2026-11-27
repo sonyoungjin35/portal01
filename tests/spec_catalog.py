@@ -18,5 +18,5 @@ class CatalogTests(unittest.TestCase):
   d=m.collect();self.assertIn('storage-status.js',d['runtimeSources']);self.assertTrue(all(len(h)==64 for h in d['sources'].values()))
  def test_recreation_documents(self):
   for name in ['screen-design','functional-design','code-definition','table-definition']:
-   text=(ROOT/'docs/design'/f'{name}.md').read_text();self.assertGreater(len(text),5000,name);self.assertIn('2026-11-13',text)
+   text=(ROOT/'docs/design'/f'{name}.md').read_text(encoding='utf-8');self.assertGreater(len(text),5000,name);self.assertIn('2026-11-13',text)
 if __name__=='__main__':unittest.main()

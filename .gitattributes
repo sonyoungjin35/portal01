@@ -1,0 +1,26 @@
+# Keep LF everywhere so generated docs/inventories match on Windows, macOS and Linux.
+* text=auto eol=lf
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.xlsx binary
+*.zip binary
+
+# These files were committed with CRLF; keep their bytes exactly (spec_catalog hashes them).
+apps/insight/app.js -text
+apps/insight/board-studio.js -text
+apps/insight/card-filters.js -text
+apps/insight/dashboard-library.js -text
+apps/insight/dashboards.js -text
+apps/insight/data-catalog.js -text
+apps/insight/data-detail.js -text
+apps/insight/data-editor-bridge.js -text
+apps/insight/edit-session.js -text
+apps/insight/navigation-state.js -text
+apps/insight/style.css -text
+apps/insight/table-model.js -text
+apps/insight/workspace-storage.js -text
+apps/markdown/style.css -text

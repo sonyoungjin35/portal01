@@ -41,7 +41,7 @@ MEANING={'user_id':'계정 UUID; 대부분 소유자/테넌트 키. 공유 구�
 def collect():
  tables=[];functions={};indexes=[];sources={}
  for path in SQL:
-  s=(ROOT/path).read_text();sources[path]=hashlib.sha256((ROOT/path).read_bytes()).hexdigest()
+  s=(ROOT/path).read_text(encoding='utf-8');sources[path]=hashlib.sha256((ROOT/path).read_bytes()).hexdigest()
   for m in re.finditer(r'create\s+table\s+(?:if\s+not\s+exists\s+)?([\w.]+)\s*\(',s,re.I):
    end=balanced(s,m.end()-1);parts=split_sql(s[m.end():end]);cols=[];constraints=[]
    for part in parts:
@@ -60,7 +60,7 @@ def collect():
   for m in re.finditer(r'create\s+(?:or\s+replace\s+)?function\s+([\w.]+)\s*\(',s,re.I):
    end=balanced(s,m.end()-1);body=s[end+1:];decl=body[:body.find('$$')] if '$$' in body else body[:500];ret=re.search(r'returns\s+(.+?)\s+language\b',decl,re.I|re.S)
    functions[m[1]]={'name':m[1],'parameters':' '.join(s[m.end():end].split()),'returns':' '.join(ret[1].split()) if ret else '선언 원문 참조','security':'DEFINER' if re.search(r'security\s+definer',decl,re.I) else 'INVOKER','source':path,'line':line(s,m.start())}
- inventory=json.loads((ROOT/'docs/design/ui-inventory.json').read_text());runtime={}
+ inventory=json.loads((ROOT/'docs/design/ui-inventory.json').read_text(encoding='utf-8'));runtime={}
  for module in inventory['modules']:
   name=module['source'].split('#')[0].split(' (inline)')[0];p=ROOT/name
   if p.is_file():runtime[name]=hashlib.sha256(p.read_bytes()).hexdigest()
@@ -77,7 +77,7 @@ def table_md(d):
   if idx:o+=['명시 인덱스:','```sql','\n'.join(idx),'```','']
  return '\n'.join(o)
 def catalog_md(d):
- inv=json.loads((ROOT/'docs/design/ui-inventory.json').read_text());o=['# 코드·RPC·화면 계약 카탈로그','', '자동 추출 부록. 익명 콜백의 완전한 호출 그래프가 아니라 재구현 시 원문을 찾기 위한 색인입니다.','', '## RPC 및 DB 보조 함수','','| 함수 | 인자(기본값 포함) | 반환 | 실행 권한 모델 | 최종 정의 근거 |','|---|---|---|---|---|']
+ inv=json.loads((ROOT/'docs/design/ui-inventory.json').read_text(encoding='utf-8'));o=['# 코드·RPC·화면 계약 카탈로그','', '자동 추출 부록. 익명 콜백의 완전한 호출 그래프가 아니라 재구현 시 원문을 찾기 위한 색인입니다.','', '## RPC 및 DB 보조 함수','','| 함수 | 인자(기본값 포함) | 반환 | 실행 권한 모델 | 최종 정의 근거 |','|---|---|---|---|---|']
  for f in d['functions']:o.append('| '+' | '.join(map(cell,[f['name'],f['parameters'],f['returns'],f['security'],source_link(f['source'],f['line'])]))+' |')
  o+=['','## UI 모듈별 선언 함수','','| 모듈 | 선언 함수 |','|---|---|']
  for m in inv['modules']:o.append('| '+cell(m['source'])+' | '+cell(', '.join(m['functions']) or '객체/IIFE/콜백; 원문 참조')+' |')
@@ -85,7 +85,7 @@ def catalog_md(d):
  for r in inv['blockCommands']:o.append('| '+' | '.join(cell(r[k]) for k in ['id','label','group','source'])+' |')
  return '\n'.join(o)+'\n'
 def control_md():
- inv=json.loads((ROOT/'docs/design/ui-inventory.json').read_text());o=['# 화면 컨트롤 상세 부록','','정적 8개 HTML 원천의 전 컨트롤입니다. 동적 메뉴·행 동작은 화면설계서와 기능설계서의 SC/FN 계약을 함께 적용합니다.','']
+ inv=json.loads((ROOT/'docs/design/ui-inventory.json').read_text(encoding='utf-8'));o=['# 화면 컨트롤 상세 부록','','정적 8개 HTML 원천의 전 컨트롤입니다. 동적 메뉴·행 동작은 화면설계서와 기능설계서의 SC/FN 계약을 함께 적용합니다.','']
  for s in inv['screens']:
   o +=['## '+s['source'],'','| 제어 종류 | ID/이름 | 표시·접근성 이름 | 입력 제약·초기 속성 | 선택지 |','|---|---|---|---|---|']
   for c in s['controls']:
@@ -98,8 +98,8 @@ def main():
  for n,s in outputs().items():
   f=OUT/n
   if a.check:
-   if not f.exists() or f.read_text()!=s:stale.append(n)
-  else:f.write_text(s)
+   if not f.exists() or f.read_text(encoding='utf-8')!=s:stale.append(n)
+  else:f.write_text(s,encoding='utf-8',newline='\n')
  if stale:print('Regenerate specification appendices: '+', '.join(stale));return 1
  d=collect();print(f"Specification catalog {'verified' if a.check else 'generated'}: {len(d['tables'])} tables, {sum(len(t['columns']) for t in d['tables'])} columns, {len(d['functions'])} DB functions")
  return 0

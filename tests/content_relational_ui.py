@@ -28,7 +28,7 @@ def run(base):
    else:assert fr.evaluate("connectedData.find(r=>r.name==='관계형 데이터').sheets.Sheet1.rows.length")==2
    d.get_by_role('button',name='백업·복구 목록',exact=True).click()
    with page.expect_download() as e:d.get_by_role('button',name='현재 작업 JSON 내려받기',exact=True).click()
-   downloaded=json.loads(Path(e.value.path()).read_text());assert downloaded['format']==('md-editor-workspace' if app=='markdown' else 'insight-bi-workspace');assert d.locator('.studio-storage-backup').count()>=2;assert not errors,errors;print('PASS',app,'native edits → relational transport → repeat save without false JSONB conflicts → cloud restore → original JSON backup',flush=True);c.close()
+   downloaded=json.loads(Path(e.value.path()).read_text(encoding='utf-8'));assert downloaded['format']==('md-editor-workspace' if app=='markdown' else 'insight-bi-workspace');assert d.locator('.studio-storage-backup').count()>=2;assert not errors,errors;print('PASS',app,'native edits → relational transport → repeat save without false JSONB conflicts → cloud restore → original JSON backup',flush=True);c.close()
   b.close()
 if __name__=='__main__':
  server=ThreadingHTTPServer(('127.0.0.1',0),StudioHandler);Thread(target=server.serve_forever,daemon=True).start()

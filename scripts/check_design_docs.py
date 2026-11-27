@@ -30,7 +30,7 @@ def git(*args):return subprocess.check_output(['git',*args],cwd=ROOT,text=True).
 def content(ref,path):
     if ref is None:
         p=ROOT/path
-        return p.read_text(errors='replace') if p.is_file() else ''
+        return p.read_text(encoding='utf-8',errors='replace') if p.is_file() else ''
     result=subprocess.run(['git','show',ref+':'+path],cwd=ROOT,text=True,encoding='utf-8',errors='replace',capture_output=True)
     return result.stdout if result.returncode==0 else ''
 def missing_documents(changed,required):

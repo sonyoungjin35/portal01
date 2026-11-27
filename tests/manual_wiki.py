@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright,expect
 from write_studio_blocks import StudioHandler,chromium_executable
 
 ROOT=Path(__file__).resolve().parents[1]
-DATA=json.loads((ROOT/'manual-content.json').read_text())
+DATA=json.loads((ROOT/'manual-content.json').read_text(encoding='utf-8'))
 assert len(DATA['articles'])==len({a['id'] for a in DATA['articles']})
 assert all(r in {a['id'] for a in DATA['articles']} for a in DATA['articles'] for r in a['related'])
 

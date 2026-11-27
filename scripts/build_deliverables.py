@@ -27,7 +27,7 @@ def write(folder,name,body,sources=()):
     path.write_text(intro+body.strip()+'\n'+refs,encoding='utf-8')
     MANIFEST.append({'folder':folder,'title':name,'path':path.relative_to(ROOT).as_posix(),'sources':list(sources),'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
 
-def source(fn):return (DESIGN/fn).read_text()
+def source(fn):return (DESIGN/fn).read_text(encoding='utf-8')
 
 def section(fn,start,end=None):
     s=source(fn);a=s.index(start);b=s.index(end,a) if end else len(s)
@@ -336,5 +336,5 @@ for fn in ['screen-design.md','functional-design.md','code-definition.md','table
     MANIFEST.append({'folder':'02_명세','title':'기존 '+fn,'path':'docs/design/'+fn,'sources':['docs/design/'+fn],'sha256':hashlib.sha256((DESIGN/fn).read_bytes()).hexdigest(),'reuse':True})
 inputs=sorted({p for m in MANIFEST for p in m['sources'] if (ROOT/p).is_file()})
 manifest={'schema':1,'date_kst':DATE,'web_sha':WEB,'desktop_sha':DESKTOP,'reference_folder':REA,'destination_folder':PORTAL,'documents':MANIFEST,'source_hashes':{p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in inputs}}
-(OUT/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+(OUT/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 print(f'Wrote {sum(not m.get("reuse") for m in MANIFEST)} REA-role documents; retained 4 original design contracts')

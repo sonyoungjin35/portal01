@@ -4,8 +4,8 @@ from html.parser import HTMLParser
 from pglast import parse_sql, parse_plpgsql
 
 root = Path(__file__).resolve().parents[1]
-setup = (root / 'portal-workspaces.sql').read_text()
-upgrade = (root / 'portal-workspaces-100mb.sql').read_text()
+setup = (root / 'portal-workspaces.sql').read_text(encoding='utf-8')
+upgrade = (root / 'portal-workspaces-100mb.sql').read_text(encoding='utf-8')
 for name, sql in [('setup', setup), ('upgrade', upgrade)]:
     assert parse_sql(sql)
     start = sql.index('create or replace function public.portal_workspace_save')
@@ -34,6 +34,6 @@ class SetupSQL(HTMLParser):
             self.sql += text
 
 page = SetupSQL()
-page.feed((root / 'cloud-setup.html').read_text())
+page.feed((root / 'cloud-setup.html').read_text(encoding='utf-8'))
 assert page.sql == setup
 print('PASS published setup SQL matches source; upgrade preserves data and policies')

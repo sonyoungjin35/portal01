@@ -271,7 +271,7 @@ def run_browser_suite(base_url, chromium):
         expectedDoc = js('APP.activeId')
         expectedBlock = js('richTopBlocks()[0].id')
         frame.evaluate('saveDraft()')
-        root_html = (ROOT / 'index.html').read_text()
+        root_html = (ROOT / 'index.html').read_text(encoding='utf-8')
         root_html = __import__('re').sub('<script type="module" src="/portal01/login.js[^>]*></script>', '', root_html)
         page.route(__import__('re').compile('.*/portal01/\\?studioDoc=.*'), lambda r: r.fulfill(content_type='text/html', body=root_html))
         page.route('**/portal01/modules.json*', lambda r: r.fulfill(content_type='application/json', body='[{"id":"markdown","name":"Write Studio","category":"문서","metric":"문서"}]'))

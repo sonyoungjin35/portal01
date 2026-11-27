@@ -57,10 +57,10 @@ def string_arrays(text):
         except (ValueError,SyntaxError):continue
 
 def commands():
-    block=(ROOT/'apps/markdown/block-ui.js').read_text()
+    block=(ROOT/'apps/markdown/block-ui.js').read_text(encoding='utf-8')
     start=block.index('const SLASH = [');end=block.index('\n];',start)+3
     rows=[{'id':v[0],'label':v[1],'group':v[3],'source':'apps/markdown/block-ui.js'} for _,v in string_arrays(block[start:end]) if len(v)==5]
-    extra=(ROOT/'apps/markdown/block-widgets.js').read_text();initial=extra[extra.index('const EXTRA_BLOCKS = ['):extra.index('\n];')+3]
+    extra=(ROOT/'apps/markdown/block-widgets.js').read_text(encoding='utf-8');initial=extra[extra.index('const EXTRA_BLOCKS = ['):extra.index('\n];')+3]
     for match,v in string_arrays(initial):
         if len(v)==4:rows.append({'id':v[0],'label':v[1],'group':v[3],'source':'apps/markdown/block-widgets.js'})
         elif len(v)==2:
@@ -83,15 +83,15 @@ def collect():
     markup=['index.html','cloud-setup.html','shared-item.html','apps/markdown/index.html','apps/projects/index.html','apps/insight/index.html','apps/insight/data-detail.html']
     screens=[]; inline_modules=[]
     for name in markup:
-        source=(ROOT/name).read_text();parser=Controls();parser.feed(source);screens.append({'source':name,'controls':parser.result()})
+        source=(ROOT/name).read_text(encoding='utf-8');parser=Controls();parser.feed(source);screens.append({'source':name,'controls':parser.result()})
         inline_modules.append((name,source))
         if name=='apps/projects/index.html':
             encoded=re.search(r'id="dash-tpl"[^>]*>([^<]+)',source)
             if not encoded:raise ValueError('Project dashboard template missing')
             parser=Controls();decoded=gzip.decompress(base64.b64decode(encoded[1])).decode();parser.feed(decoded);inline_modules.append((name+'#dash-tpl',decoded));screens.append({'source':name+'#dash-tpl','controls':parser.result()})
-    paths=sorted([p for p in ROOT.glob('*.js')]+[p for app in ['markdown','projects','insight'] for p in (ROOT/'apps'/app).glob('*.js')])
+    paths=sorted([p for p in ROOT.glob('*.js')]+[p for app in ['markdown','projects','insight'] for p in (ROOT/'apps'/app).glob('*.js')],key=lambda p:p.relative_to(ROOT).as_posix())
     modules=[]
-    sources=[(str(p.relative_to(ROOT)),p.read_text()) for p in paths]
+    sources=[(p.relative_to(ROOT).as_posix(),p.read_text(encoding='utf-8')) for p in paths]
     for name,markup in inline_modules:
         scripts=[body for attrs,body in re.findall(r'<script([^>]*)>([\s\S]*?)</script>',markup) if body.strip() and 'application/octet-stream' not in attrs and 'application/json' not in attrs]
         if scripts:sources.append((name+' (inline)', '\n'.join(scripts)))
@@ -125,8 +125,8 @@ def main():
     for name,text in outputs.items():
         path=OUT/name
         if options.check:
-            if not path.exists() or path.read_text()!=text:stale.append(name)
-        else:path.write_text(text)
+            if not path.exists() or path.read_text(encoding='utf-8')!=text:stale.append(name)
+        else:path.write_text(text,encoding='utf-8',newline='\n')
     if stale:print('Regenerate design inventory: '+', '.join(stale),file=sys.stderr);return 1
     print('Design inventory '+('verified' if options.check else 'generated')+': '+str(sum(len(s['controls']) for s in data['screens']))+' controls, '+str(len(data['blockCommands']))+' commands, '+str(len(data['modules']))+' modules')
     return 0

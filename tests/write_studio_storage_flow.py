@@ -20,10 +20,10 @@ def run(base):
   # Titles are inside snapshots; choose a known current-work backup by its reason, then export/restore it.
   saved=next(x for x in records() if x['workspace']['documents'][0]['title']=='새 제목');reason=saved['reason'];entry=dialog.locator('.studio-storage-backup').filter(has_text=reason).first
   with page.expect_download() as event:entry.get_by_role('button',name='JSON 내려받기',exact=True).click()
-  downloaded=json.loads(Path(event.value.path()).read_text());assert downloaded['format']=='md-editor-workspace'
+  downloaded=json.loads(Path(event.value.path()).read_text(encoding='utf-8'));assert downloaded['format']=='md-editor-workspace'
   entry.get_by_role('button',name='내용 비교·복원',exact=True).click();action('apply').click();expect(status).to_contain_text('불러오기 완료');assert fr.evaluate('currentDoc().title')=='새 제목';dialog.get_by_role('button',name='백업·복구 목록',exact=True).click()
   with page.expect_download() as raw:dialog.get_by_role('button',name='현재 작업 JSON 내려받기',exact=True).click()
-  raw_workspace=json.loads(Path(raw.value.path()).read_text());assert raw_workspace['documents'][0]['title']=='새 제목'
+  raw_workspace=json.loads(Path(raw.value.path()).read_text(encoding='utf-8'));assert raw_workspace['documents'][0]['title']=='새 제목'
   with page.expect_file_chooser() as chooser:dialog.get_by_role('button',name='백업 JSON 가져오기',exact=True).click()
   chooser.value.set_files({'name':'recovered.json','mimeType':'application/json','buffer':json.dumps(raw_workspace).encode()});expect(action('apply')).to_be_visible();assert fr.evaluate('currentDoc().title')=='새 제목';dialog.get_by_role('button',name='← 저장소 선택으로 돌아가기',exact=True).click();dialog.get_by_role('button',name='저장소 닫기',exact=True).click()
   # A folder with a later creation date but an older modification must not win automatically.

@@ -20,12 +20,12 @@ def stage(source,destination,reports,sha):
   target=destination/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,target);files.append({'path':relative.as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()})
  if not (destination/'index.html').exists():raise ValueError('Missing site index')
  manifest={'schema':1,'source_sha':sha,'suites':sorted(proof),'case_count':sum(len(r['cases']) for r in proof.values()),'files':files}
- (destination/'release.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n');return manifest
+ (destination/'release.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n');return manifest
 
 def verify_site(directory,expected_sha):
  directory=Path(directory).resolve()
  if any(p.is_symlink() for p in directory.rglob('*')):raise ValueError('Symlink in release artifact')
- m=json.loads((directory/'release.json').read_text())
+ m=json.loads((directory/'release.json').read_text(encoding='utf-8'))
  if m.get('schema')!=1 or m.get('source_sha')!=expected_sha:raise ValueError('Release SHA mismatch')
  listed=set()
  for entry in m['files']:
