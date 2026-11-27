@@ -1,4 +1,4 @@
-const appPageVersions={"markdown":"489b750b754d","insight":"27fb92806020","projects":"c8d5c128b6e8"};
+const appPageVersions={"markdown":"489b750b754d","insight":"27fb92806020","projects":"c8d5c128b6e8","bizhub":"779cae128193"};
 'use strict';
 const $=s=>document.querySelector(s);
 let modules=[],summaries={};
@@ -108,7 +108,8 @@ function appIcon(module,cls){
  const shapes={
   markdown:['M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z','M14 2v6h6','M8 13h8M8 17h5'],
   projects:['M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z','M3 8h18M9 8v13M15 8v13','M5.5 12h1M11 12h2M17 12h2M5.5 16h1M11 16h2'],
-  insight:['M3 3v18h18','M7 17v-4M12 17V9M17 17V5','M6 8l5-4 4 1 5-3']
+  insight:['M3 3v18h18','M7 17v-4M12 17V9M17 17V5','M6 8l5-4 4 1 5-3'],
+  bizhub:['M3 7h18v13H3z','M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2','M3 12h18','M10 12v2h4v-2']
  };
  const wrapper=node('span',undefined,cls),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
  for(const [key,value]of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(key,value);
@@ -186,4 +187,4 @@ $('#search').addEventListener('input',render);
 $('#refresh').onclick=()=>{for(const f of frames.values())f.contentWindow.postMessage({type:'3hs:refresh'},location.origin);render();$('#refresh').textContent='✓ 마지막 수신 요약 표시';setTimeout(()=>$('#refresh').textContent='↻ 요약 새로고침',1800)};
 addEventListener('hashchange',route);
 $('#today').textContent=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
-fetch('/portal01/modules.json?v=42a004edbbeb').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{modules=data;for(const m of modules.filter(m=>allowedApp(m.id)&&(!appWindowId||m.id===appWindowId))){const f=document.createElement('iframe');f.src=appFrameSource(m.id);f.title=m.name;f.hidden=true;frames.set(m.id,f);$('#frames').append(f);}$('#sidebar-system').hidden=!window.PortalAccess?.isAdmin;renderNavigation();render();route()}).catch(()=>{$('#cards').textContent='메뉴를 불러오지 못했습니다. 서버 연결을 확인하고 새로고침하세요.'});
+fetch('/portal01/modules.json?v=13b016f581e5').then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{modules=data;for(const m of modules.filter(m=>allowedApp(m.id)&&(!appWindowId||m.id===appWindowId))){const f=document.createElement('iframe');f.src=appFrameSource(m.id);f.title=m.name;f.hidden=true;frames.set(m.id,f);$('#frames').append(f);}$('#sidebar-system').hidden=!window.PortalAccess?.isAdmin;renderNavigation();render();route()}).catch(()=>{$('#cards').textContent='메뉴를 불러오지 못했습니다. 서버 연결을 확인하고 새로고침하세요.'});

@@ -3760,6 +3760,88 @@
           "label": "다음 →"
         }
       ]
+    },
+    {
+      "source": "apps/bizhub/index.html",
+      "controls": [
+        {
+          "tag": "button",
+          "line": 13,
+          "attributes": {
+            "type": "button",
+            "id": "bh-menu",
+            "aria-label": "메뉴 열기"
+          },
+          "text": "☰",
+          "options": [],
+          "label": "메뉴 열기"
+        },
+        {
+          "tag": "button",
+          "line": 17,
+          "attributes": {
+            "type": "button",
+            "id": "bh-reload"
+          },
+          "text": "↻ 새로고침",
+          "options": [],
+          "label": "↻ 새로고침"
+        },
+        {
+          "tag": "dialog",
+          "line": 39,
+          "attributes": {
+            "id": "bh-editor",
+            "aria-labelledby": "bh-editor-title"
+          },
+          "text": "",
+          "options": [],
+          "label": "bh-editor"
+        },
+        {
+          "tag": "button",
+          "line": 41,
+          "attributes": {
+            "type": "button",
+            "aria-label": "닫기"
+          },
+          "text": "✕",
+          "options": [],
+          "label": "닫기"
+        },
+        {
+          "tag": "button",
+          "line": 47,
+          "attributes": {
+            "type": "button",
+            "id": "bh-delete"
+          },
+          "text": "삭제",
+          "options": [],
+          "label": "삭제"
+        },
+        {
+          "tag": "button",
+          "line": 48,
+          "attributes": {
+            "type": "button"
+          },
+          "text": "취소",
+          "options": [],
+          "label": "취소"
+        },
+        {
+          "tag": "button",
+          "line": 49,
+          "attributes": {
+            "type": "submit",
+            "id": "bh-save"
+          },
+          "text": "저장",
+          "options": [],
+          "label": "저장"
+        }
+      ]
     }
   ],
   "blockCommands": [
@@ -4430,6 +4512,54 @@
         "toggleFavorite",
         "updateOrderButtons",
         "visibleModules"
+      ],
+      "dynamicLabels": []
+    },
+    {
+      "source": "apps/bizhub/app.js",
+      "functions": [
+        "alerts",
+        "badge",
+        "bars",
+        "board",
+        "buildWeekly",
+        "cloudApi",
+        "collect",
+        "contractsView",
+        "control",
+        "csvButton",
+        "customersView",
+        "dashboardView",
+        "devView",
+        "downloadCsv",
+        "dueBadge",
+        "expiryBadge",
+        "extraActions",
+        "handoff",
+        "homeView",
+        "listView",
+        "load",
+        "makeStore",
+        "matches",
+        "mineToggle",
+        "newButton",
+        "openEditor",
+        "opportunitiesView",
+        "pageHead",
+        "paintMode",
+        "portalConfigured",
+        "publishSummary",
+        "related",
+        "render",
+        "renderListBody",
+        "safeLink",
+        "searchBox",
+        "selectFilter",
+        "setRecords",
+        "showError",
+        "table",
+        "ticketsView",
+        "weeklyView"
       ],
       "dynamicLabels": []
     },
@@ -5330,6 +5460,16 @@
     {
       "source": "auth-session.js",
       "functions": [],
+      "dynamicLabels": []
+    },
+    {
+      "source": "bizhub-cloud.js",
+      "functions": [
+        "call",
+        "create",
+        "failure",
+        "validate"
+      ],
       "dynamicLabels": []
     },
     {

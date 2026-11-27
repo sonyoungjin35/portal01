@@ -2,7 +2,8 @@
   "runtimeSources": {
     "admin.js": "8f4f2f2eb2ee93d241b4b34c977e813765cf193d29f041f073b6f3812031f0c8",
     "app-shell.js": "4770bc07c1fbf261ae1077fc9221851abb738df8e05891c6ac67971aebc11b64",
-    "app.js": "af9ac347a44684e3afa40b3cbc8656ad4873b2db9b0469d89d1fa19844f486ba",
+    "app.js": "fbefb00687fd0b1ed01903383e2b43de60449a8293fe26c9316c726b86ae3024",
+    "apps/bizhub/app.js": "0bef349845c147097a5d7887e685d8ad621d8714980ba3f621869323520d18ed",
     "apps/insight/analysis-controls.js": "c3491f7d41b2d571c57a6a99132fd205ca08d402c30c738c24f921544e179749",
     "apps/insight/app.js": "dc1f8c508ab5faada507ed0a29b49211f0a9cf194862122bc5544f917c77b2f6",
     "apps/insight/board-studio.js": "73f2de595d7c7f20a329f76207f5acd143e5c7dd440e6d9ac9ef21f7547e1803",
@@ -48,6 +49,7 @@
     "apps/projects/workbook-preserve.js": "785d73e92b965fd01e44de6a67a22ba2fed5f6c193d564dc10bd82702972bf5a",
     "auth-link.js": "aa280d8614eaea2ca5e7553d9742cfafd0e878ec397fcac807476bca81a3c2f2",
     "auth-session.js": "5d59acaabb9b683cf2b7a6a9df0c373f15076ca011c8ce698f82396d9b76ae2e",
+    "bizhub-cloud.js": "d0ccfadc3ae8b9106fd99a4b0f432a79ca019e2a127d12155e3fc511f68336bc",
     "bridge.js": "741de422b9d3edcd05b0f89e822deb6cc41dad295d32e225fe0c49171c6ce921",
     "cloud-files.js": "a5923aa51fb880893d5af4efba27f9b1b53697bf27f47ae719c28c8113ca8422",
     "cloud-ui.js": "df0d287066238f0254dc2a24f796e6513da3e5c5da249bcfdc99713cf951dfc5",
@@ -56,8 +58,8 @@
     "folder-storage.js": "cf2b0103219b94f7475847d7fd62af984019beb2c6ca42af459fe36d9297b69e",
     "item-sharing-adapters.js": "3174db6bdeb5015c09fadceb6fa7295d436a7cbf8aef9a48b455c2b828c9ae15",
     "item-sharing.js": "f80b98298a4a4f7f3178f9bd3a96557cfd0b8296de566bfd3089ff58004b1f9d",
-    "login.js": "f0a02f8604da682d16bdbebe23776eedc0d93e645492f69640c8eb9058b30b8c",
-    "manual.js": "c1d75444a7f9b6d034eef260dca4ef5ba1fe858fdeda0316807e1d5eaaabffd9",
+    "login.js": "b7fb868818c7237767370e68768f74aada614937f3252b035fbb1d476f2c34f8",
+    "manual.js": "bb6be147132237521552b96b9d686513b3cfb7d02a9bbb0bd0a81cd588b827e2",
     "pages-guard.js": "08c48ea5080c1aa38b9fc2fbf4093b09bc4d309c4c0a99605e26a45fe10b8f25",
     "pages-runtime.js": "c70267d745463addf5b6e448def8a1d87a3083e582acc1ed9e9d257d905351cf",
     "project-cloud.js": "87169a403b2e8012eb4a46c699ce88b10156250b446e763a41d26c35bed19646",
@@ -2014,9 +2016,151 @@
         "revision"
       ],
       "ddl": "create table portal_sharing.shared_versions(\n item_id uuid not null references portal_sharing.shared_items(id) on delete cascade,revision uuid not null,workspace jsonb not null,actor_id uuid not null,saved_at timestamptz not null default now(),primary key(item_id,revision)\n);"
+    },
+    {
+      "name": "portal_private.bizhub_records",
+      "source": "portal-bizhub.sql",
+      "line": 36,
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "definition": "id uuid primary key",
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "definition": "kind text not null check(kind in('customer','opportunity','contract','ticket','devrequest','goal'))",
+          "nullable": false
+        },
+        {
+          "name": "data",
+          "type": "jsonb",
+          "definition": "data jsonb not null check(jsonb_typeof(data)='object' and octet_length(data::text)<=65536)",
+          "nullable": false
+        },
+        {
+          "name": "finance",
+          "type": "jsonb",
+          "definition": "finance jsonb not null default '{}'::jsonb check(jsonb_typeof(finance)='object' and octet_length(finance::text)<=4096)",
+          "nullable": false
+        },
+        {
+          "name": "revision",
+          "type": "integer",
+          "definition": "revision integer not null default 1 check(revision>0)",
+          "nullable": false
+        },
+        {
+          "name": "deleted",
+          "type": "boolean",
+          "definition": "deleted boolean not null default false",
+          "nullable": false
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "definition": "created_by uuid not null",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "definition": "created_at timestamptz not null default now()",
+          "nullable": false
+        },
+        {
+          "name": "updated_by",
+          "type": "uuid",
+          "definition": "updated_by uuid not null",
+          "nullable": false
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamptz",
+          "definition": "updated_at timestamptz not null default now()",
+          "nullable": false
+        }
+      ],
+      "constraints": [],
+      "primaryKey": [
+        "id"
+      ],
+      "ddl": "create table if not exists portal_private.bizhub_records(\n id uuid primary key,\n kind text not null check(kind in('customer','opportunity','contract','ticket','devrequest','goal')),\n data jsonb not null check(jsonb_typeof(data)='object' and octet_length(data::text)<=65536),\n finance jsonb not null default '{}'::jsonb check(jsonb_typeof(finance)='object' and octet_length(finance::text)<=4096),\n revision integer not null default 1 check(revision>0),\n deleted boolean not null default false,\n created_by uuid not null,created_at timestamptz not null default now(),\n updated_by uuid not null,updated_at timestamptz not null default now()\n);"
+    },
+    {
+      "name": "portal_private.bizhub_events",
+      "source": "portal-bizhub.sql",
+      "line": 47,
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "definition": "id bigint generated always as identity primary key",
+          "nullable": false
+        },
+        {
+          "name": "record_id",
+          "type": "uuid",
+          "definition": "record_id uuid not null",
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "text",
+          "definition": "kind text not null",
+          "nullable": false
+        },
+        {
+          "name": "action",
+          "type": "text",
+          "definition": "action text not null check(action in('create','update','delete'))",
+          "nullable": false
+        },
+        {
+          "name": "actor_id",
+          "type": "uuid",
+          "definition": "actor_id uuid not null",
+          "nullable": false
+        },
+        {
+          "name": "summary",
+          "type": "jsonb",
+          "definition": "summary jsonb not null default '{}'::jsonb",
+          "nullable": false
+        },
+        {
+          "name": "created_at",
+          "type": "timestamptz",
+          "definition": "created_at timestamptz not null default now()",
+          "nullable": false
+        }
+      ],
+      "constraints": [],
+      "primaryKey": [
+        "id"
+      ],
+      "ddl": "create table if not exists portal_private.bizhub_events(\n id bigint generated always as identity primary key,\n record_id uuid not null,\n kind text not null,\n action text not null check(action in('create','update','delete')),\n actor_id uuid not null,\n summary jsonb not null default '{}'::jsonb,\n created_at timestamptz not null default now()\n);"
     }
   ],
   "functions": [
+    {
+      "name": "portal_private.bizhub_json",
+      "parameters": "r portal_private.bizhub_records,p_finance boolean",
+      "returns": "jsonb",
+      "security": "INVOKER",
+      "source": "portal-bizhub.sql",
+      "line": 71
+    },
+    {
+      "name": "portal_private.bizhub_require",
+      "parameters": "p_permission text",
+      "returns": "uuid",
+      "security": "DEFINER",
+      "source": "portal-bizhub.sql",
+      "line": 61
+    },
     {
       "name": "portal_private.cleanup_logs",
       "parameters": "p_force boolean default false,p_actor uuid default null",
@@ -2104,6 +2248,46 @@
       "security": "INVOKER",
       "source": "portal-content-relational.sql",
       "line": 70
+    },
+    {
+      "name": "public.portal_bizhub_context",
+      "parameters": "",
+      "returns": "jsonb",
+      "security": "DEFINER",
+      "source": "portal-bizhub.sql",
+      "line": 79
+    },
+    {
+      "name": "public.portal_bizhub_delete",
+      "parameters": "p_id uuid,p_expected integer",
+      "returns": "boolean",
+      "security": "DEFINER",
+      "source": "portal-bizhub.sql",
+      "line": 126
+    },
+    {
+      "name": "public.portal_bizhub_events",
+      "parameters": "p_from timestamptz,p_to timestamptz",
+      "returns": "jsonb",
+      "security": "DEFINER",
+      "source": "portal-bizhub.sql",
+      "line": 140
+    },
+    {
+      "name": "public.portal_bizhub_list",
+      "parameters": "",
+      "returns": "jsonb",
+      "security": "DEFINER",
+      "source": "portal-bizhub.sql",
+      "line": 90
+    },
+    {
+      "name": "public.portal_bizhub_save",
+      "parameters": "p_id uuid,p_kind text,p_data jsonb,p_finance jsonb,p_expected integer",
+      "returns": "jsonb",
+      "security": "DEFINER",
+      "source": "portal-bizhub.sql",
+      "line": 98
     },
     {
       "name": "public.portal_can_access",
@@ -2415,6 +2599,16 @@
       "table": "portal_sharing.shared_items",
       "sql": "create index shared_items_owner_updated on portal_sharing.shared_items(owner_id,updated_at desc);",
       "source": "portal-item-sharing.sql"
+    },
+    {
+      "table": "portal_private.bizhub_records",
+      "sql": "create index if not exists portal_bizhub_kind on portal_private.bizhub_records(kind) where not deleted;",
+      "source": "portal-bizhub.sql"
+    },
+    {
+      "table": "portal_private.bizhub_events",
+      "sql": "create index if not exists portal_bizhub_events_time on portal_private.bizhub_events(created_at desc);",
+      "source": "portal-bizhub.sql"
     }
   ],
   "sources": {
@@ -2428,6 +2622,7 @@
     "portal-projects-relational.sql": "8b2e9e1eca385b9be46e9e649708761263e736f024162c72fe5bc5f654cd4ccf",
     "portal-projects-consistency.sql": "034cb482b6411d0dd2692a07500fe2f7738ddc17e99d2a7d26da3d6817ef41f9",
     "portal-content-relational.sql": "9719705ed04695bdb6c250095a86e1b4f88fa63b2815c3b8783242e49e62a6ba",
-    "portal-item-sharing.sql": "5f0743e0957b956a49be220f7cbf157e8d1cd08310f4e17d519ab58d280660f6"
+    "portal-item-sharing.sql": "5f0743e0957b956a49be220f7cbf157e8d1cd08310f4e17d519ab58d280660f6",
+    "portal-bizhub.sql": "093860afef1afb916384b16f4e19229513f2f8c4ee58083bbddf33db536ca331"
   }
 }

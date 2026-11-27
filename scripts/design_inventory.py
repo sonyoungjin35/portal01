@@ -80,7 +80,7 @@ def commands():
     return sorted({r['id']:r for r in rows}.values(),key=lambda r:(r['group'],r['id']))
 
 def collect():
-    markup=['index.html','cloud-setup.html','shared-item.html','apps/markdown/index.html','apps/projects/index.html','apps/insight/index.html','apps/insight/data-detail.html']
+    markup=['index.html','cloud-setup.html','shared-item.html','apps/markdown/index.html','apps/projects/index.html','apps/insight/index.html','apps/insight/data-detail.html','apps/bizhub/index.html']
     screens=[]; inline_modules=[]
     for name in markup:
         source=(ROOT/name).read_text(encoding='utf-8');parser=Controls();parser.feed(source);screens.append({'source':name,'controls':parser.result()})
@@ -89,7 +89,7 @@ def collect():
             encoded=re.search(r'id="dash-tpl"[^>]*>([^<]+)',source)
             if not encoded:raise ValueError('Project dashboard template missing')
             parser=Controls();decoded=gzip.decompress(base64.b64decode(encoded[1])).decode();parser.feed(decoded);inline_modules.append((name+'#dash-tpl',decoded));screens.append({'source':name+'#dash-tpl','controls':parser.result()})
-    paths=sorted([p for p in ROOT.glob('*.js')]+[p for app in ['markdown','projects','insight'] for p in (ROOT/'apps'/app).glob('*.js')],key=lambda p:p.relative_to(ROOT).as_posix())
+    paths=sorted([p for p in ROOT.glob('*.js')]+[p for app in ['markdown','projects','insight','bizhub'] for p in (ROOT/'apps'/app).glob('*.js')],key=lambda p:p.relative_to(ROOT).as_posix())
     modules=[]
     sources=[(p.relative_to(ROOT).as_posix(),p.read_text(encoding='utf-8')) for p in paths]
     for name,markup in inline_modules:

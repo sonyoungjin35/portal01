@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,base64,gzip,hashlib,json,re,subprocess,sys
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'docs/design/appendices'
-SQL=['portal-workspaces.sql','portal-workspaces-100mb.sql','portal-admin.sql','portal-admin-update.sql','supabase/migrations/202611030001_user_invitations.sql','supabase/migrations/20261103062618_user_deletion.sql','supabase/migrations/20261103062619_log_retention.sql','portal-projects-relational.sql','portal-projects-consistency.sql','portal-content-relational.sql','portal-item-sharing.sql']
+SQL=['portal-workspaces.sql','portal-workspaces-100mb.sql','portal-admin.sql','portal-admin-update.sql','supabase/migrations/202611030001_user_invitations.sql','supabase/migrations/20261103062618_user_deletion.sql','supabase/migrations/20261103062619_log_retention.sql','portal-projects-relational.sql','portal-projects-consistency.sql','portal-content-relational.sql','portal-item-sharing.sql','portal-bizhub.sql']
 def balanced(s,start):
  depth=0;quote=False;i=start
  while i<len(s):
@@ -85,7 +85,7 @@ def catalog_md(d):
  for r in inv['blockCommands']:o.append('| '+' | '.join(cell(r[k]) for k in ['id','label','group','source'])+' |')
  return '\n'.join(o)+'\n'
 def control_md():
- inv=json.loads((ROOT/'docs/design/ui-inventory.json').read_text(encoding='utf-8'));o=['# 화면 컨트롤 상세 부록','','정적 8개 HTML 원천의 전 컨트롤입니다. 동적 메뉴·행 동작은 화면설계서와 기능설계서의 SC/FN 계약을 함께 적용합니다.','']
+ inv=json.loads((ROOT/'docs/design/ui-inventory.json').read_text(encoding='utf-8'));o=['# 화면 컨트롤 상세 부록','','정적 9개 HTML 원천의 전 컨트롤입니다. 동적 메뉴·행 동작은 화면설계서와 기능설계서의 SC/FN 계약을 함께 적용합니다.','']
  for s in inv['screens']:
   o +=['## '+s['source'],'','| 제어 종류 | ID/이름 | 표시·접근성 이름 | 입력 제약·초기 속성 | 선택지 |','|---|---|---|---|---|']
   for c in s['controls']:

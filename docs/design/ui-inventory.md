@@ -376,6 +376,20 @@
 | button | prev | ← 이전 |  |
 | button | next | 다음 → |  |
 
+## apps/bizhub/index.html
+
+컨트롤 수: 7
+
+| 종류 | ID/이름 | 표시·접근성 이름 | 속성·선택지 |
+|---|---|---|---|
+| button | bh-menu | 메뉴 열기 | type=button |
+| button | bh-reload | ↻ 새로고침 | type=button |
+| dialog | bh-editor | bh-editor | aria-labelledby=bh-editor-title |
+| button | — | 닫기 | type=button |
+| button | bh-delete | 삭제 | type=button |
+| button | — | 취소 | type=button |
+| button | bh-save | 저장 | type=submit |
+
 ## 동적 블록 메뉴 전체 명령
 
 추천 위치는 사용 이력에 따라 달라집니다. 아래 분류는 선언된 기본 분류이며 현재 추천 순서를 뜻하지 않습니다. 작업/색상 명령은 추천 집계 대상에서 제외합니다.
@@ -493,6 +507,7 @@
 | admin.js | actions, all, button, checkboxList, cleanupLogs, clear, create, deleteLog, dialog, editLogSettings, editRecord, field, load, mutate, removeRecord, row, status, table, toggleUser | 해당 소스의 생성 로직 참조 |
 | app-shell.js | apply, current, icon, init, paint, setCollapsed, setupWorkspace | 해당 소스의 생성 로직 참조 |
 | app.js | allowedApp, appFrameSource, appIcon, date, menuLink, node, openSettings, orderedModules, preferenceRecord, render, renderNavigation, route, setSidebarCollapsed, starIcon, syncAccess, toggleFavorite, updateOrderButtons, visibleModules | 해당 소스의 생성 로직 참조 |
+| apps/bizhub/app.js | alerts, badge, bars, board, buildWeekly, cloudApi, collect, contractsView, control, csvButton, customersView, dashboardView, devView, downloadCsv, dueBadge, expiryBadge, extraActions, handoff, homeView, listView, load, makeStore, matches, mineToggle, newButton, openEditor, opportunitiesView, pageHead, paintMode, portalConfigured, publishSummary, related, render, renderListBody, safeLink, searchBox, selectFilter, setRecords, showError, table, ticketsView, weeklyView | 해당 소스의 생성 로직 참조 |
 | apps/insight/analysis-controls.js | refreshAnalysisControls, renderAnalysisStatus, renderTableCard | 해당 소스의 생성 로직 참조 |
 | apps/insight/app.js | actionIcon, analysisCardConfig, analysisTable, api, applyAnalysisFilters, applySlicerRows, bindAnalysisClick, cardFiltered, changeSheet, connection, currentConfig, dateBucket, demo, download, draw, field, filterComparable, filtered, grouped, init, isDate, listActionButton, multiSeriesData, multiSeriesOption, notify, numeric, optionFor, profile, recommendations, refreshControls, renderAll, renderBoard, renderChart, resetAnalysisView, safeAnalysisConfig, safeCardFilters, safeSlicers, selectOptions, setData, showPage, tableChartOption, upload | 해당 소스의 생성 로직 참조 |
 | apps/insight/board-studio.js | applyStudioSelection, canvasText, exportDashboard, initBoardStudio, initKpiEditor, kpiContent, kpiEditDraft, loadExportImage, makeBoardCanvas, openCardStudio, openKpiCreator, openKpiEditor, renderKpiEditPreview, withDefaultKpis | 해당 소스의 생성 로직 참조 |
@@ -538,6 +553,7 @@
 | apps/projects/workbook-preserve.js | inspect, patchCell, patchSheet, path, preserve, strings, unpack | 해당 소스의 생성 로직 참조 |
 | auth-link.js | IIFE/객체/콜백 참조 | 해당 소스의 생성 로직 참조 |
 | auth-session.js | IIFE/객체/콜백 참조 | 해당 소스의 생성 로직 참조 |
+| bizhub-cloud.js | call, create, failure, validate | 해당 소스의 생성 로직 참조 |
 | bridge.js | IIFE/객체/콜백 참조 | 해당 소스의 생성 로직 참조 |
 | cloud-files.js | bytes, capture, clean, directory, encode, fileHandle, hydrate, join, persist, validate, walk | 해당 소스의 생성 로직 참조 |
 | cloud-ui.js | IIFE/객체/콜백 참조 | 해당 소스의 생성 로직 참조 |
@@ -562,4 +578,4 @@
 | apps/projects/index.html (inline) | applyTheme, checkStore, closeForm, countStores, deleteProject, deleteStore, download, fileExists, fillWindow, filtered, getTemplate, init, legacyBackup, listMetas, load, loadExcel, metaFor, newId, noticeHTML, openConnect, openDashboard, openForm, openImport, openWindow, portalActivateCloudStore, readForm, readJSON, readProject, reconnect, relinkStore, render, renderAll, renderImport, renderStoreBox, renderStoreTab, rootOf, runImport, selectStore, setTab, showBlocked, snapDir, snapFile, status, storeErr, submitForm, unlinkStore, winFeatures, writeFile, writeMeta, writeProject | 해당 소스의 생성 로직 참조 |
 | apps/projects/index.html#dash-tpl (inline) | addLoaded, agg, applyCellEdit, applySaved, applyStaged, applyTheme, bindCal, bindCompare, bindGantt, bindGuide, bindProj, bindStatic, bindVersions, bindWBS, boot, buildDocument, buildImport, buildWorkbook, changed, closeConflict, closeLoad, closeSamplePop, closeSave, commitExt, compareSources, compute, confirmHTML, conflictForce, conflictReload, cv, diffStates, diffTable, doDelete, doSave, downloadHTML, downloadJSON, exitExt, exitPreview, exportXlsx, findNode, findTask, flatTasks, gapState, gotoTask, hostInfo, hostNotify, keepFocus, leafCalc, leavesOf, listSnapFolder, loadExcel, loadFolderList, loadPicked, lockBasic, makeCal, move, normalize, offerFile, openConflict, openLoad, openSamplePop, openSave, parentArr, parseWorkbook, preservedBytes, readFile, readSnapFile, recompute, regroup, renderAll, renderBanner, renderCal, renderCompare, renderDashboard, renderDiff, renderGantt, renderImport, renderLoad, renderLoc, renderPreview, renderProj, renderSample, renderSaveTargets, renderSavebox, renderStoreChip, renderVersions, renderWBS, restoreVersion, rollup, rowHTML, safeJSON, savedTask, scrollToBase, setDepth, setSub, setView, snapFileName, storeInfo, storeSave, storeSnapList, summarize, syncBasicFromHost, taskPanelHTML, tipHTML, toDateStr, toPct, toPkg, toast, visibleRows | 해당 소스의 생성 로직 참조 |
 
-정적 컨트롤 합계: 316 / 블록 명령: 101 / 모듈: 71
+정적 컨트롤 합계: 323 / 블록 명령: 101 / 모듈: 73

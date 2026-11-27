@@ -1,6 +1,6 @@
 # 화면 컨트롤 상세 부록
 
-정적 8개 HTML 원천의 전 컨트롤입니다. 동적 메뉴·행 동작은 화면설계서와 기능설계서의 SC/FN 계약을 함께 적용합니다.
+정적 9개 HTML 원천의 전 컨트롤입니다. 동적 메뉴·행 동작은 화면설계서와 기능설계서의 SC/FN 계약을 함께 적용합니다.
 
 ## index.html
 
@@ -350,3 +350,14 @@
 | button | addColumn | ＋ 열 추가 | {"id": "addColumn"} |  |
 | button | prev | ← 이전 | {"id": "prev"} |  |
 | button | next | 다음 → | {"id": "next"} |  |
+## apps/bizhub/index.html
+
+| 제어 종류 | ID/이름 | 표시·접근성 이름 | 입력 제약·초기 속성 | 선택지 |
+|---|---|---|---|---|
+| button | bh-menu | 메뉴 열기 | {"type": "button", "id": "bh-menu", "aria-label": "메뉴 열기"} |  |
+| button | bh-reload | ↻ 새로고침 | {"type": "button", "id": "bh-reload"} |  |
+| dialog | bh-editor | bh-editor | {"id": "bh-editor", "aria-labelledby": "bh-editor-title"} |  |
+| button | 동적/ID 없음 | 닫기 | {"type": "button", "aria-label": "닫기"} |  |
+| button | bh-delete | 삭제 | {"type": "button", "id": "bh-delete"} |  |
+| button | 동적/ID 없음 | 취소 | {"type": "button"} |  |
+| button | bh-save | 저장 | {"type": "submit", "id": "bh-save"} |  |

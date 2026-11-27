@@ -4,7 +4,7 @@
 
 ## 1. 물리 사전의 적용 방법
 
-[컬럼 상세 부록](appendices/table-columns.md)은 **40개 테이블·223개 컬럼**의 타입, PK에 의한 NOT NULL, NULL 허용, 기본값/IDENTITY, CHECK/UNIQUE/FK, ON DELETE/DEFERRABLE, 명시 인덱스, CREATE TABLE 원문을 포함합니다. 원문이 요약보다 우선합니다. [기계 판독 계약](appendices/contracts.json)은 같은 정보를 JSON으로 제공합니다. 초기 CREATE만으로 끝내지 말고 아래 정책/trigger/후속 override를 같은 순서로 적용합니다.
+[컬럼 상세 부록](appendices/table-columns.md)은 **42개 테이블·240개 컬럼**의 타입, PK에 의한 NOT NULL, NULL 허용, 기본값/IDENTITY, CHECK/UNIQUE/FK, ON DELETE/DEFERRABLE, 명시 인덱스, CREATE TABLE 원문을 포함합니다. 원문이 요약보다 우선합니다. [기계 판독 계약](appendices/contracts.json)은 같은 정보를 JSON으로 제공합니다. 초기 CREATE만으로 끝내지 말고 아래 정책/trigger/후속 override를 같은 순서로 적용합니다.
 
 PostgreSQL/Supabase의 auth.users, storage.buckets, storage.objects 등은 서비스 관리 객체입니다. 이 프로젝트가 정의한 40개와 구분하며 복사한 가짜 인증 테이블로 운영하지 않습니다. 테스트의 auth 스텁은 테스트 전용입니다.
 
@@ -121,7 +121,11 @@ Folder 저장은 선택한 root/3HS-Workspace/<앱 폴더> 경로와 기존 원�
 3. portal-admin.sql→portal-admin-update.sql→user_invitations→user_deletion→log_retention 마이그레이션을 적용합니다. 초기 관리자는 별도 통제된 운영 절차로 지정합니다.
 4. portal-projects-relational.sql→portal-projects-consistency.sql→portal-content-relational.sql→portal-item-sharing.sql을 적용합니다.
 5. Edge Functions 3개, private bucket 설정, 로그 예약 작업을 배포·확인합니다. migration 파일이 root SQL과 같은 내용이면 둘 다 중복 실행하지 않습니다. CREATE가 비멱등인 파일을 기존 운영에 그대로 재실행하지 않습니다.
-6. DB 카탈로그와40개/223컬럼·PK/FK/CHECK/인덱스/RLS/GRANT/최종 함수 정의를 비교합니다. 익명·다른 계정·read-only·disabled·CAS 충돌·트랜잭션 롤백을 테스트합니다.
+6. DB 카탈로그와42개/240컬럼·PK/FK/CHECK/인덱스/RLS/GRANT/최종 함수 정의를 비교합니다. 익명·다른 계정·read-only·disabled·CAS 충돌·트랜잭션 롤백을 테스트합니다.
 7. 원형→관계형→원형 semantic equality, 배열 순서/ID/알려진 필드 NULL 수정/legacy 이전/asset hash/삭제 FK/백업 개수를 검수합니다.
 
 운영 데이터 migration은 재개발 산출물 제출과 별도 작업입니다. 이 문서는 빈 새 환경의 원전을 정리한 것이며 실제 운영 schema drift가 없다는 보증이 아닙니다. 자동 생성 부록의 SQL별 SHA-256으로 비교할 수 있습니다.
+
+## 영업·지원 허브 테이블 (2026-11-27)
+
+`portal_private.bizhub_records`(id uuid PK, kind CHECK, data jsonb 64KB, finance jsonb 4KB, revision>0, deleted, 생성·수정자/시각)와 `portal_private.bizhub_events`(identity PK, record_id, kind, action create/update/delete, actor_id, summary, created_at). 두 테이블 모두 RLS 사용, public/anon/authenticated 권한 회수, 접근은 SECURITY DEFINER RPC만 허용합니다. 컬럼 상세는 [컬럼 부록](appendices/table-columns.md), 규칙은 [영업·지원 허브 설계](bizhub.md) 5절입니다.

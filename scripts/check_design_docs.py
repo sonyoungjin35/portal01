@@ -4,7 +4,7 @@ import argparse, re, subprocess, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 DESIGN='docs/design/'
-APP_DOCS={'markdown':'write-studio.md','projects':'project-management.md','insight':'insight-bi.md'}
+APP_DOCS={'markdown':'write-studio.md','projects':'project-management.md','insight':'insight-bi.md','bizhub':'bizhub.md'}
 RUNTIME_SUFFIXES={'.js','.cjs','.mjs','.html','.css','.sql','.ts','.json'}
 
 def normalize_cache(text):
@@ -22,6 +22,7 @@ def required_documents(path,before='',after=''):
         if any(x in p.parts for x in ['node_modules','release','staged-web']):return set()
         return {DESIGN+'desktop.md'}
     if path in {'project-cloud.js','cloud-files.js','portal-projects-relational.sql','portal-projects-consistency.sql'}:return {DESIGN+'common.md',DESIGN+'project-management.md'}
+    if path in {'bizhub-cloud.js','portal-bizhub.sql'}:return {DESIGN+'common.md',DESIGN+'bizhub.md'}
     if path in {'content-cloud.js','portal-content-relational.sql'}:return {DESIGN+'common.md',DESIGN+'write-studio.md',DESIGN+'insight-bi.md'}
     if '/' not in path or path.startswith('supabase/'):return {DESIGN+'common.md'}
     return set()

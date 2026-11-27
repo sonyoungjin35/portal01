@@ -2,6 +2,7 @@
 
 | 일자(KST) | 변경·상태 | 영향 설계서 | 근거/검증 |
 |---|---|---|---|
+| 2026-11-27 | 네 번째 앱 영업·지원 허브 추가: 고객사·영업기회(단계 보드/표, 확도·수주 처리)·설치계약(만료 90일 알림)·기술지원(개발 이관)·개발 요청, 알림·할 일, 경영 대시보드(목표·파이프라인·월별), 주간보고 초안, CSV, 모바일 배치. 팀 공유 RPC·금액 권한(서버 보호)·부서별 역할 프리셋 SQL, 포털 메뉴/홈 카드/login.js API 연결, 매뉴얼 4문서 추가. Windows 한글 환경에서 검사 스크립트 UTF-8·경로 표기 수정 | bizhub(신규),common,README,handoff,table-definition,부록,manual | bizhub_sql.mjs·bizhub_cloud.cjs·bizhub_ui.py, manual_wiki.py 로컬 통과(Windows, Chrome). 실제 Supabase 적용·실계정 로그인은 미검증 |
 | 2026-11-26 | 설치형 smoke에 매뉴얼 자산 protocol 응답과 읽기 전용 본문/검색/메뉴 순서 fixture 추가, Drive 매뉴얼 발행ID 보관 | desktop,manual,실행 이력 | 실제 인증 없이 검증. 최초14fa313의 설계 변경 이력 누락을 이 행으로 보완 |
 | 2026-11-26 | 시스템관리 위 매뉴얼 메뉴 및 읽기 전용 위키,35문서112절,검색/분류/목차/직접링크/재시도·모바일; 회귀25명령 | common,screen,functional,code,앱/desktop,manual | manual_wiki.py 브라우저 흐름, 기존 회귀·배포 근거는 실행 기록에 추가 |
 | 2026-11-22 | 작업 규칙에 모델 공통 원칙(0절) 추가, Claude Code용 CLAUDE.md가 AGENTS.md를 불러오도록 추가. 기능·UI·데이터 변경 없음 | AGENTS.md, CLAUDE.md | 문서 변경만. main push CI로 확인 |

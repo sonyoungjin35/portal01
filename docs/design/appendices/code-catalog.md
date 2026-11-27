@@ -6,6 +6,8 @@
 
 | 함수 | 인자(기본값 포함) | 반환 | 실행 권한 모델 | 최종 정의 근거 |
 |---|---|---|---|---|
+| portal_private.bizhub_json | r portal_private.bizhub_records,p_finance boolean | jsonb | INVOKER | [portal-bizhub.sql:71](../../../portal-bizhub.sql#L71) |
+| portal_private.bizhub_require | p_permission text | uuid | DEFINER | [portal-bizhub.sql:61](../../../portal-bizhub.sql#L61) |
 | portal_private.cleanup_logs | p_force boolean default false,p_actor uuid default null | jsonb | DEFINER | [supabase/migrations/20261103062619_log_retention.sql:24](../../../supabase/migrations/20261103062619_log_retention.sql#L24) |
 | portal_private.has_permission | p_user uuid,p_permission text | boolean | DEFINER | [portal-admin.sql:62](../../../portal-admin.sql#L62) |
 | portal_private.prevent_deleting_user_reactivation |  | trigger | DEFINER | [supabase/migrations/20261103062618_user_deletion.sql:43](../../../supabase/migrations/20261103062618_user_deletion.sql#L43) |
@@ -17,6 +19,11 @@
 | public.portal_admin_read | p_section text,p_limit int default 50,p_offset int default 0,p_query text default '' | jsonb | DEFINER | [portal-admin.sql:94](../../../portal-admin.sql#L94) |
 | public.portal_auth_context |  | jsonb | DEFINER | [portal-admin.sql:72](../../../portal-admin.sql#L72) |
 | public.portal_bi_source | p_id text | jsonb | INVOKER | [portal-content-relational.sql:70](../../../portal-content-relational.sql#L70) |
+| public.portal_bizhub_context |  | jsonb | DEFINER | [portal-bizhub.sql:79](../../../portal-bizhub.sql#L79) |
+| public.portal_bizhub_delete | p_id uuid,p_expected integer | boolean | DEFINER | [portal-bizhub.sql:126](../../../portal-bizhub.sql#L126) |
+| public.portal_bizhub_events | p_from timestamptz,p_to timestamptz | jsonb | DEFINER | [portal-bizhub.sql:140](../../../portal-bizhub.sql#L140) |
+| public.portal_bizhub_list |  | jsonb | DEFINER | [portal-bizhub.sql:90](../../../portal-bizhub.sql#L90) |
+| public.portal_bizhub_save | p_id uuid,p_kind text,p_data jsonb,p_finance jsonb,p_expected integer | jsonb | DEFINER | [portal-bizhub.sql:98](../../../portal-bizhub.sql#L98) |
 | public.portal_can_access | p_app text,p_action text | boolean | DEFINER | [portal-admin.sql:82](../../../portal-admin.sql#L82) |
 | public.portal_content_legacy_guard |  | trigger | INVOKER | [portal-content-relational.sql:182](../../../portal-content-relational.sql#L182) |
 | public.portal_content_sync_properties |  | trigger | INVOKER | [portal-content-relational.sql:170](../../../portal-content-relational.sql#L170) |
@@ -53,6 +60,7 @@
 | admin.js | actions, all, button, checkboxList, cleanupLogs, clear, create, deleteLog, dialog, editLogSettings, editRecord, field, load, mutate, removeRecord, row, status, table, toggleUser |
 | app-shell.js | apply, current, icon, init, paint, setCollapsed, setupWorkspace |
 | app.js | allowedApp, appFrameSource, appIcon, date, menuLink, node, openSettings, orderedModules, preferenceRecord, render, renderNavigation, route, setSidebarCollapsed, starIcon, syncAccess, toggleFavorite, updateOrderButtons, visibleModules |
+| apps/bizhub/app.js | alerts, badge, bars, board, buildWeekly, cloudApi, collect, contractsView, control, csvButton, customersView, dashboardView, devView, downloadCsv, dueBadge, expiryBadge, extraActions, handoff, homeView, listView, load, makeStore, matches, mineToggle, newButton, openEditor, opportunitiesView, pageHead, paintMode, portalConfigured, publishSummary, related, render, renderListBody, safeLink, searchBox, selectFilter, setRecords, showError, table, ticketsView, weeklyView |
 | apps/insight/analysis-controls.js | refreshAnalysisControls, renderAnalysisStatus, renderTableCard |
 | apps/insight/app.js | actionIcon, analysisCardConfig, analysisTable, api, applyAnalysisFilters, applySlicerRows, bindAnalysisClick, cardFiltered, changeSheet, connection, currentConfig, dateBucket, demo, download, draw, field, filterComparable, filtered, grouped, init, isDate, listActionButton, multiSeriesData, multiSeriesOption, notify, numeric, optionFor, profile, recommendations, refreshControls, renderAll, renderBoard, renderChart, resetAnalysisView, safeAnalysisConfig, safeCardFilters, safeSlicers, selectOptions, setData, showPage, tableChartOption, upload |
 | apps/insight/board-studio.js | applyStudioSelection, canvasText, exportDashboard, initBoardStudio, initKpiEditor, kpiContent, kpiEditDraft, loadExportImage, makeBoardCanvas, openCardStudio, openKpiCreator, openKpiEditor, renderKpiEditPreview, withDefaultKpis |
@@ -98,6 +106,7 @@
 | apps/projects/workbook-preserve.js | inspect, patchCell, patchSheet, path, preserve, strings, unpack |
 | auth-link.js | 객체/IIFE/콜백; 원문 참조 |
 | auth-session.js | 객체/IIFE/콜백; 원문 참조 |
+| bizhub-cloud.js | call, create, failure, validate |
 | bridge.js | 객체/IIFE/콜백; 원문 참조 |
 | cloud-files.js | bytes, capture, clean, directory, encode, fileHandle, hydrate, join, persist, validate, walk |
 | cloud-ui.js | 객체/IIFE/콜백; 원문 참조 |

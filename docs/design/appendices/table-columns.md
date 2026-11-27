@@ -1,6 +1,6 @@
 # 테이블 컬럼 상세 부록
 
-소스 정의 테이블 40개. SQL에서 재생성한 물리 정의이며 운영 DB 실측 결과가 아닙니다.
+소스 정의 테이블 42개. SQL에서 재생성한 물리 정의이며 운영 DB 실측 결과가 아닙니다.
 
 NULL 표시는 PK의 암묵 NOT NULL을 반영합니다. UNIQUE/FK/CHECK/DEFAULT/IDENTITY는 원문 정의를 함께 제공합니다. `auth.users` 및 Supabase Storage 내부 테이블은 외부 관리 객체이며 별도 재생성하지 않습니다.
 
@@ -1009,4 +1009,76 @@ create index shared_members_recipient on portal_sharing.shared_members(user_id,i
 create table portal_sharing.shared_versions(
  item_id uuid not null references portal_sharing.shared_items(id) on delete cascade,revision uuid not null,workspace jsonb not null,actor_id uuid not null,saved_at timestamptz not null default now(),primary key(item_id,revision)
 );
+```
+
+## TB-041 portal_private.bizhub_records
+
+portal_private.bizhub_records
+근거: [portal-bizhub.sql:36](../../../portal-bizhub.sql#L36). PK: `id`.
+
+| 컬럼 | 물리 타입 | NULL 허용 | 의미 | 원문 제약·기본값 |
+|---|---|---|---|---|
+| id | uuid | 아니오 | 행 UUID 식별자 | id uuid primary key |
+| kind | text | 아니오 | kind 도메인 값; 해당 원형 객체 계약 참조 | kind text not null check(kind in('customer','opportunity','contract','ticket','devrequest','goal')) |
+| data | jsonb | 아니오 | data 도메인 값; 해당 원형 객체 계약 참조 | data jsonb not null check(jsonb_typeof(data)='object' and octet_length(data::text)<=65536) |
+| finance | jsonb | 아니오 | finance 도메인 값; 해당 원형 객체 계약 참조 | finance jsonb not null default '{}'::jsonb check(jsonb_typeof(finance)='object' and octet_length(finance::text)<=4096) |
+| revision | integer | 아니오 | 낙관적 동시성 비교용 불투명 UUID; 시각으로 비교 금지 | revision integer not null default 1 check(revision>0) |
+| deleted | boolean | 아니오 | deleted 도메인 값; 해당 원형 객체 계약 참조 | deleted boolean not null default false |
+| created_by | uuid | 아니오 | created_by 도메인 값; 해당 원형 객체 계약 참조 | created_by uuid not null |
+| created_at | timestamptz | 아니오 | 생성 시각 | created_at timestamptz not null default now() |
+| updated_by | uuid | 아니오 | updated_by 도메인 값; 해당 원형 객체 계약 참조 | updated_by uuid not null |
+| updated_at | timestamptz | 아니오 | 최종 수정 시각; 타입이 text인 도메인 필드는 문자열 보존 | updated_at timestamptz not null default now() |
+
+관계·테이블 제약:
+
+```sql
+create table if not exists portal_private.bizhub_records(
+ id uuid primary key,
+ kind text not null check(kind in('customer','opportunity','contract','ticket','devrequest','goal')),
+ data jsonb not null check(jsonb_typeof(data)='object' and octet_length(data::text)<=65536),
+ finance jsonb not null default '{}'::jsonb check(jsonb_typeof(finance)='object' and octet_length(finance::text)<=4096),
+ revision integer not null default 1 check(revision>0),
+ deleted boolean not null default false,
+ created_by uuid not null,created_at timestamptz not null default now(),
+ updated_by uuid not null,updated_at timestamptz not null default now()
+);
+```
+
+명시 인덱스:
+```sql
+create index if not exists portal_bizhub_kind on portal_private.bizhub_records(kind) where not deleted;
+```
+
+## TB-042 portal_private.bizhub_events
+
+portal_private.bizhub_events
+근거: [portal-bizhub.sql:47](../../../portal-bizhub.sql#L47). PK: `id`.
+
+| 컬럼 | 물리 타입 | NULL 허용 | 의미 | 원문 제약·기본값 |
+|---|---|---|---|---|
+| id | bigint | 아니오 | 행 UUID 식별자 | id bigint generated always as identity primary key |
+| record_id | uuid | 아니오 | record_id 도메인 값; 해당 원형 객체 계약 참조 | record_id uuid not null |
+| kind | text | 아니오 | kind 도메인 값; 해당 원형 객체 계약 참조 | kind text not null |
+| action | text | 아니오 | action 도메인 값; 해당 원형 객체 계약 참조 | action text not null check(action in('create','update','delete')) |
+| actor_id | uuid | 아니오 | 행위를 실행한 계정 UUID; 삭제 후 감사 보존에 유의 | actor_id uuid not null |
+| summary | jsonb | 아니오 | summary 도메인 값; 해당 원형 객체 계약 참조 | summary jsonb not null default '{}'::jsonb |
+| created_at | timestamptz | 아니오 | 생성 시각 | created_at timestamptz not null default now() |
+
+관계·테이블 제약:
+
+```sql
+create table if not exists portal_private.bizhub_events(
+ id bigint generated always as identity primary key,
+ record_id uuid not null,
+ kind text not null,
+ action text not null check(action in('create','update','delete')),
+ actor_id uuid not null,
+ summary jsonb not null default '{}'::jsonb,
+ created_at timestamptz not null default now()
+);
+```
+
+명시 인덱스:
+```sql
+create index if not exists portal_bizhub_events_time on portal_private.bizhub_events(created_at desc);
 ```

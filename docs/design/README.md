@@ -7,6 +7,7 @@
 | [공통 설계](common.md) | 포털, 로그인, 계정·역할, 화면 틀, 저장소, 공유, 보안·오류·접근성 |
 | [Write Studio](write-studio.md) | 문서·폴더, Markdown·블록, 표·데이터베이스, 페이지, 자동저장, 편집 UX |
 | [Project Management](project-management.md) | 프로젝트 목록·기본정보, WBS·간트·진척, 이력·비교, 엑셀 왕복·파일 충돌 |
+| [영업·지원 허브](bizhub.md) | 고객사·영업기회·설치계약·기술지원·개발 요청, 알림, 경영 대시보드, 주간보고 초안, 금액 권한 |
 | [Insight BI](insight-bi.md) | 데이터 연결·탐색·편집, 대시보드·차트, 필터·슬라이서·상호작용, 저장·복구 |
 | [설치형](desktop.md) | 현재 Electron 프로토타입, 빌드·배포, 웹과 차이, 검증 범위·미구현 사항 |
 | [UI·코드 인벤토리](ui-inventory.md) | 정적 화면/대화상자의 입력·버튼·선택지, 동적 UI 모듈, 블록 명령 전체 목록 |
@@ -19,7 +20,7 @@
 | [화면설계서](screen-design.md) | 화면 ID·레이아웃·입력·상태·조작·반응형 및 전체 컨트롤 |
 | [기능설계서](functional-design.md) | 업무 시나리오·계산·상태 전이·입출력·예외·권한·검수 |
 | [코드 정의서](code-definition.md) | 업무 코드·모듈·JSON/JS/RPC/HTTP/메시지 계약·실행 |
-| [테이블정의서](table-definition.md) | 40테이블·223컬럼·키/제약/인덱스·매핑·RLS·DDL 순서 |
+| [테이블정의서](table-definition.md) | 42테이블·240컬럼·키/제약/인덱스·매핑·RLS·DDL 순서 |
 | [재구현 인수인계](handoff.md) | 읽는 순서·실행·검증·현재/계획 경계와 생성 부록 |
 
 `python scripts/spec_catalog.py --check`로 생성 계약·원전 SHA 일치를 확인합니다.

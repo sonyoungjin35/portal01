@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; style-src 'self'; img-src 'self' data:; script-src 'self'; connect-src 'self'">
+<title>영업·지원 허브</title>
+<script src="/portal01/pages-guard.js?v=08c48ea5080c"></script>
+<link rel="stylesheet" href="style.css?v=3d908a84aca9">
+</head>
+<body>
+<header class="bh-header">
+ <button type="button" id="bh-menu" class="bh-icon-button" aria-controls="bh-nav" aria-expanded="false" aria-label="메뉴 열기">☰</button>
+ <div class="bh-brand"><span class="bh-mark" aria-hidden="true">◆</span><strong>영업·지원 허브</strong><span class="bh-edition">BUSINESS HUB</span></div>
+ <div class="bh-header-tools">
+  <span id="bh-mode" class="bh-mode" role="status"></span>
+  <button type="button" id="bh-reload" class="bh-button ghost">↻ 새로고침</button>
+ </div>
+</header>
+<div class="bh-shell">
+ <nav id="bh-nav" class="bh-nav" aria-label="영업·지원 허브 메뉴">
+  <a href="#home" data-view="home">알림·할 일</a>
+  <p class="bh-nav-label">영업</p>
+  <a href="#customers" data-view="customers">고객사</a>
+  <a href="#opportunities" data-view="opportunities">영업기회</a>
+  <p class="bh-nav-label">기술지원·개발</p>
+  <a href="#contracts" data-view="contracts">설치·계약</a>
+  <a href="#tickets" data-view="tickets">기술지원 요청</a>
+  <a href="#devrequests" data-view="devrequests">개발 요청</a>
+  <p class="bh-nav-label">보고</p>
+  <a href="#dashboard" data-view="dashboard">경영 대시보드</a>
+  <a href="#weekly" data-view="weekly">주간보고 초안</a>
+ </nav>
+ <main id="bh-main" class="bh-main" tabindex="-1">
+  <div id="bh-error" class="bh-error" role="alert" hidden></div>
+  <div id="bh-view"><p class="bh-loading">불러오는 중…</p></div>
+ </main>
+</div>
+<dialog id="bh-editor" class="bh-dialog" aria-labelledby="bh-editor-title">
+ <form id="bh-editor-form" method="dialog" novalidate>
+  <div class="bh-dialog-head"><h2 id="bh-editor-title">항목</h2><button type="button" class="bh-icon-button" data-close aria-label="닫기">✕</button></div>
+  <div id="bh-editor-fields" class="bh-fields"></div>
+  <div id="bh-editor-related" class="bh-related"></div>
+  <p id="bh-editor-error" class="bh-form-error" role="alert" hidden></p>
+  <div class="bh-dialog-actions">
+   <div id="bh-editor-extra" class="bh-extra"></div>
+   <button type="button" id="bh-delete" class="bh-button danger">삭제</button>
+   <button type="button" class="bh-button ghost" data-close>취소</button>
+   <button type="submit" id="bh-save" class="bh-button primary">저장</button>
+  </div>
+ </form>
+</dialog>
+<script src="app.js?v=0bef349845c1"></script>
+</body>
+</html>

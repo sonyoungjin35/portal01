@@ -241,3 +241,17 @@ ensure가 기존 공유본을 반환할 때 workspace를 새 개인본으로 덮
 매뉴얼 검색은 제목/요약/본문 전체의 공백 구분 검색어 AND 조건이며 분류와 함께 적용합니다. 결과 수·검색 없음·초기화, 문서별 직접 링크·관련 문서·절 목차·링크 복사를 제공합니다. 검색 필터와 열린 문서는 독립적이고 필터에서 숨겨도 열린 본문을 지우지 않습니다. 조회 전용이고 편집/권한/자료 저장 동작을 실행하지 않습니다. 데이터 불러오기 실패 시 재시도, 잘못된 ID는 시작 안내와 알림, 클립보드 거부 시 주소창 복사 안내를 제공합니다. 본문은 textContent로 렌더링하며 사용자 검색어를 HTML로 삽입하지 않습니다.
 
 큰 화면은 검색 목록/본문/절 목차, 중간 폭은 목록/본문, 좁은 폭은 상하 배치입니다. label/aria-current/상태 알림, 키보드 링크/목차, 초점 테두리와 동작 줄이기를 지원합니다. 일반 사용자도 관리자 기능 설명은 읽지만 실제 관리 권한은 부여되지 않습니다. 실제 OS 미완료·외부 반영과 작업 사본 구분·Excel 원본 보존 경계를 안내합니다. tests/manual_wiki.py를 browser-editor 묶음에 추가하여 현재 회귀 명령 수는25개입니다. 과거 E01의24개 실행 기록은 당시 결과로 보존합니다.
+
+## 영업·지원 허브 코드 (2026-11-27)
+
+| 구분 | 값 |
+|---|---|
+| 모듈 | `apps/bizhub/app.js`(화면·로직), `bizhub-cloud.js`(`PortalBizhubCloud.create(client,authenticated)` → `PortalBizhubAPI`), `portal-bizhub.sql` |
+| kind | customer, opportunity, contract, ticket, devrequest, goal |
+| 영업 단계 | 발굴(10), 제안(30), 입찰(50), 수주(100), 실주(0) — 괄호는 기본 확도 |
+| 기술지원 상태 / 우선순위 | 접수·처리중·개발이관·완료 / 긴급·높음·보통·낮음 |
+| 개발 요청 상태 | 대기·진행·검토·완료 |
+| 권한 | app.bizhub.read, app.bizhub.write, app.bizhub.finance |
+| 역할 프리셋 | dept_sales, dept_support, dept_dev, dept_exec |
+| 오류 | PT409 충돌, 42501 권한, 23505 중복, 22023/23514 입력·한도, 42883/PGRST202 SQL 미적용 |
+| 로컬 키 | `bizhub-local-v1`(계정 접두사 localStorage, 체험 모드) |

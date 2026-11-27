@@ -49,7 +49,7 @@ def run(base):
   fail=browser.new_page();setup(fail);fail.route('**/manual-content.json*',lambda r:r.fulfill(status=503,body='offline'))
   fail.goto(base+'/portal01/#manual');expect(fail.get_by_role('button',name='다시 시도',exact=True)).to_be_visible();fail.unroute('**/manual-content.json*');fail.get_by_role('button',name='다시 시도',exact=True).click();expect(fail.locator('#manual-article')).to_be_visible()
   browser.close()
- print('PASS manual: 35 articles/112 sections, member/admin placement, search/filter, direct/related links, keyboard/TOC, copy failure, retry, navigation and mobile')
+ print('PASS manual: 39 articles/125 sections, member/admin placement, search/filter, direct/related links, keyboard/TOC, copy failure, retry, navigation and mobile')
 
 if __name__=='__main__':
  (ROOT/'work').mkdir(exist_ok=True)
